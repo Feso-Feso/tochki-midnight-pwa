@@ -2319,13 +2319,16 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  document.head.append(style);
  const clarityStyle=document.createElement("style");
  clarityStyle.textContent=`
- #gentleTourCard .tour-title{font-size:15px!important;letter-spacing:.055em!important;line-height:1.28!important}
- #gentleTourCard .tour-body{font-size:13px!important;letter-spacing:.045em!important;line-height:1.48!important}
- #gentleTourCard .tour-kicker{font-size:11px!important;letter-spacing:.19em!important}
- #gentleTourCard button{font-size:11px!important;letter-spacing:.035em!important;min-height:28px!important}
- .gentle-tour-target{position:relative!important;z-index:10020!important;outline:2px solid #ffe2a0!important;outline-offset:3px!important;background-color:#f3c96b18!important;box-shadow:0 0 0 2px #f4d18b99,0 0 14px 6px #f4d18bcc,0 0 30px 12px #dca64a99,inset 0 0 14px #f4d18b55!important;animation:tourGoldPulse 1.6s ease-in-out infinite!important}
- #welcomeOverlay .welcome-orbit i:after{width:66px!important;opacity:.98!important;filter:blur(4.5px)!important;background:linear-gradient(90deg,transparent 0%,#dca64a22 18%,#e7b65a88 68%,#fff0bfcc 100%)!important}
- #welcomeOverlay .welcome-orbit i+i:after{opacity:.9!important}
+ #gentleTourCard .tour-title{font-size:16px!important;letter-spacing:.06em!important;line-height:1.3!important;color:#ded9cf!important;text-shadow:0 1px 3px #000b!important}
+ #gentleTourCard .tour-body{font-size:14px!important;letter-spacing:.05em!important;line-height:1.5!important;color:#d4d0c7!important;text-shadow:0 1px 3px #000c!important}
+ #gentleTourCard .tour-kicker{font-size:12px!important;letter-spacing:.19em!important;color:#cbb78f!important}
+ #gentleTourCard button{font-size:12px!important;letter-spacing:.04em!important;min-height:30px!important}
+ #gentleTourCard .tour-count{color:#cbb78f!important}
+ #gentleTourShade{background:rgba(0,0,0,.70)!important}
+ @keyframes tourGoldPulse{0%,100%{outline-color:#d6a64f;box-shadow:0 0 0 2px #e8bd6877,0 0 13px 5px #f4d18bcc,0 0 28px 11px #dca64aaa,inset 0 0 15px #f4d18b66;filter:brightness(1.13)}50%{outline-color:#fff4d5;box-shadow:0 0 0 4px #ffe4aacc,0 0 22px 9px #fff0c8ff,0 0 44px 17px #e7b65acc,inset 0 0 22px #fff0bbaa;filter:brightness(1.32)}}
+ .gentle-tour-target{position:relative!important;z-index:10020!important;outline:3px solid #ffe2a0!important;outline-offset:4px!important;background-color:#f3c96b28!important;box-shadow:0 0 0 3px #f4d18bcc,0 0 18px 8px #f4d18bff,0 0 36px 14px #dca64acc,inset 0 0 18px #f4d18b77!important;animation:tourGoldPulse 1.25s ease-in-out infinite!important}
+ #welcomeOverlay .welcome-orbit i:after{width:86px!important;height:12px!important;opacity:1!important;filter:blur(5px)!important;background:linear-gradient(90deg,transparent 0%,#dca64a33 18%,#e7b65aaa 68%,#fff0bfff 100%)!important}
+ #welcomeOverlay .welcome-orbit i+i:after{width:86px!important;height:12px!important;opacity:.98!important;filter:blur(5px)!important;background:linear-gradient(90deg,transparent 0%,#dca64a33 18%,#e7b65aaa 68%,#fff0bfff 100%)!important}
  `;
  document.head.append(clarityStyle);
  const help=document.createElement("button");help.id="gentleHelp";help.type="button";help.title="Подсказки по игре";help.setAttribute("aria-label","Открыть подсказки по игре");help.textContent="?";

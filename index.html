@@ -547,9 +547,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 
 <style>
-#welcomeOverlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(2,3,5,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s ease;cursor:pointer;touch-action:manipulation}
+#welcomeOverlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,1,3,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s ease;cursor:pointer;touch-action:manipulation}
 #welcomeOverlay.hide{opacity:0;visibility:hidden;pointer-events:none}
-#welcomeOverlay span{display:block;color:#e8c98f;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,5vw,2.7rem);font-weight:400;letter-spacing:.045em;text-align:center;text-shadow:0 0 5px #e8bd6844,0 0 15px #d6a85b55,0 0 30px #c18b4933;opacity:.88;animation:welcomeGlow 4s ease-in-out infinite alternate}
+#welcomeOverlay span{display:block;color:#e8c98f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.55rem,4.8vw,2.45rem);font-weight:200;letter-spacing:.13em;text-align:center;text-shadow:0 0 5px #e8bd6844,0 0 15px #d6a85b55,0 0 30px #c18b4933;opacity:.88;animation:welcomeGlow 4s ease-in-out infinite alternate}
 @keyframes welcomeGlow{from{opacity:.68;text-shadow:0 0 5px #e8bd6833,0 0 14px #d6a85b44}to{opacity:.94;text-shadow:0 0 7px #f0d7a066,0 0 20px #d6a85b77,0 0 34px #c18b4944}}
 @media(prefers-reduced-motion:reduce){#welcomeOverlay span{animation:none}}
 </style>
@@ -2228,17 +2228,18 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  style.textContent=`
  #gentleHelp{position:fixed;right:14px;bottom:14px;z-index:10020;width:38px;height:38px;min-height:38px;padding:0;border:1px solid #e8c98f66;border-radius:50%;background:#151412dd;color:#e8c98f;font:600 17px Georgia,serif;box-shadow:0 3px 14px #0009;opacity:.78}
  #gentleHelp:hover{opacity:1}
- #gentleTourCard{position:fixed;z-index:10021;left:50%;bottom:16px;transform:translateX(-50%);width:min(340px,calc(100vw - 28px));padding:13px 15px 12px;border:1px solid #d5b77b55;border-radius:13px;background:linear-gradient(145deg,#22201def,#111214f5);box-shadow:0 12px 38px #000b,inset 0 1px #fff2;color:#e9e4d8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1.45 system-ui,sans-serif}
+ #gentleTourCard{position:fixed;z-index:10021;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 28px));padding:11px 14px 10px;border:1px solid #ffffff12;border-radius:11px;background:rgba(5,7,9,.96);box-shadow:0 8px 26px #000b,inset 0 1px #ffffff08;color:#e9e4d8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1.42 system-ui,sans-serif}
  #gentleTourCard[hidden]{display:none}
- #gentleTourCard .tour-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c9ae7b;margin-bottom:4px}
- #gentleTourCard .tour-title{font:400 16px/1.3 Georgia,serif;color:#f0d7a4;margin:0 0 4px}
+ #gentleTourCard .tour-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8cecf2;margin-bottom:4px;text-shadow:0 0 8px #48dce855}
+ #gentleTourCard .tour-title{font:400 16px/1.3 Georgia,serif;color:#a8faff;text-shadow:0 0 7px #54f5ff99,0 0 16px #36cfe877;margin:0 0 4px}
  #gentleTourCard .tour-body{color:#c4c0b7;margin:0 0 11px}
  #gentleTourCard .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
  #gentleTourCard button{min-height:32px;padding:6px 11px;font-size:12px;border-radius:8px}
- #gentleTourCard .tour-next{border-color:#c8a86d88;color:#f3dfb8;background:linear-gradient(180deg,#5b4b32,#29231b)}
+ #gentleTourCard .tour-next{border-color:#67e9f088;color:#c9fcff;background:linear-gradient(180deg,#24545a,#102326);box-shadow:0 0 12px #42e9f033}
  #gentleTourCard .tour-skip{border-color:#ffffff20;background:#ffffff08;color:#aeb0b1;box-shadow:none}
- .gentle-tour-target{position:relative!important;z-index:10019!important;outline:1px solid #e8c98f!important;outline-offset:4px!important;box-shadow:0 0 0 5px #e8c98f20,0 0 18px #e8c98f55!important;border-radius:8px!important}
- @media(max-width:520px){#gentleTourCard{bottom:10px;padding:11px 13px}#gentleHelp{right:10px;bottom:10px}}
+ .gentle-tour-target{position:relative!important;z-index:10019!important;outline:2px solid #72f7ff!important;outline-offset:3px!important;box-shadow:0 0 0 9999px rgba(0,0,0,.78),0 0 0 6px rgba(80,240,255,.13),0 0 13px 4px rgba(83,245,255,.78),0 0 30px 9px rgba(42,205,255,.42)!important;border-radius:8px!important;animation:tourNeonPulse 2.25s ease-in-out infinite!important}
+ @keyframes tourNeonPulse{0%,100%{outline-color:#62f5ff;box-shadow:0 0 0 9999px rgba(0,0,0,.78),0 0 0 5px rgba(80,240,255,.10),0 0 10px 3px rgba(83,245,255,.58),0 0 22px 7px rgba(42,205,255,.28)}50%{outline-color:#e4ffff;box-shadow:0 0 0 9999px rgba(0,0,0,.82),0 0 0 7px rgba(80,240,255,.22),0 0 18px 7px rgba(125,250,255,.98),0 0 38px 13px rgba(42,205,255,.52)}}
+ @media(max-width:520px){#gentleTourCard{width:min(330px,calc(100vw - 24px));padding:10px 12px}#gentleHelp{right:10px;bottom:10px}}
  @media(prefers-reduced-motion:no-preference){#gentleTourCard{animation:gentleTourIn .22s ease-out}@keyframes gentleTourIn{from{opacity:0;transform:translate(-50%,7px)}to{opacity:1;transform:translate(-50%,0)}}}
  `;
  document.head.append(style);
@@ -2259,12 +2260,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
   if(["playerName","findMatch","appColor","gameBgColor","myLineColor"].includes(step.id))openModal("appearanceModal");
   if(step.id==="radioPlay")openModal("radioModal");
   if(["roomAction","copyRoom"].includes(step.id))openModal("roomModal");
-  target.scrollIntoView?.({behavior:"smooth",block:"center",inline:"nearest"});
+  target.scrollIntoView?.({behavior:"smooth",block:"nearest",inline:"nearest"});
   target.classList.add("gentle-tour-target");
   title.textContent=step.title;body.textContent=step.body;
   count.textContent=(index+1)+" / "+steps.length;
   next.textContent=index===steps.length-1?"Готово":"Далее →";
   card.hidden=false;
+  requestAnimationFrame(()=>{
+   const r=target.getBoundingClientRect(),h=card.getBoundingClientRect().height;
+   const center=Math.max(14,Math.min(innerWidth-14,r.left+r.width/2));
+   let top=r.bottom+12;
+   if(top+h>innerHeight-12)top=r.top-h-12;
+   top=Math.max(12,Math.min(innerHeight-h-12,top));
+   card.style.left=center+"px";card.style.top=top+"px";card.style.transform="translateX(-50%)";
+  });
  }
  function finish(markSeen=true){
   active=false;card.hidden=true;clearTarget();

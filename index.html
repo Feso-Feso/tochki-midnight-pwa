@@ -979,7 +979,7 @@ function paint(){
     let series={wins:[0,0],counted:[]};try{series=JSON.parse(gameStore.getItem(seriesKey)||"null")||series}catch{}
     if(winner&&!series.counted.includes(signature)){series.wins[winner-1]=(series.wins[winner-1]||0)+1;series.counted.push(signature);series.counted=series.counted.slice(-100);try{gameStore.setItem(seriesKey,JSON.stringify(series))}catch{}}
     label("series-score","Победы в серии: "+displayName(1)+" — "+series.wins[0]+" · "+displayName(2)+" — "+series.wins[1]);
-    if(!seriesResetButton){seriesResetButton=document.createElement("button");seriesResetButton.type="button";seriesResetButton.className="series-reset";seriesResetButton.textContent="Новая серия";seriesResetButton.onclick=()=>{if(confirm("Сбросить счёт побед в серии на этом устройстве?")){try{gameStore.removeItem(seriesKey)}catch{}paint()}};w.append(seriesResetButton)}
+    if(!seriesResetButton){seriesResetButton=document.createElement("button");seriesResetButton.type="button";seriesResetButton.className="series-reset";seriesResetButton.textContent="Новая серия";seriesResetButton.onclick=()=>{if(confirm("Сбросить счёт побед в серии на этом устройстве?")){try{gameStore.removeItem("dots_series_"+roomCode)}catch{}paint()}}}w.append(seriesResetButton)
     const signatureKey=signature;
     if(signatureKey!==lastCelebration){lastCelebration=signatureKey;celebrate(winner)}
   }

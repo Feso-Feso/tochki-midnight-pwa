@@ -2317,6 +2317,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  @media(prefers-reduced-motion:no-preference){#gentleTourCard{animation:gentleTourIn .22s ease-out}@keyframes gentleTourIn{from{opacity:0;transform:translate(-50%,5px)}to{opacity:1;transform:translate(-50%,0)}}}
  `;
  document.head.append(style);
+ const clarityStyle=document.createElement("style");
+ clarityStyle.textContent=`
+ #gentleTourCard .tour-title{font-size:15px!important;letter-spacing:.055em!important;line-height:1.28!important}
+ #gentleTourCard .tour-body{font-size:13px!important;letter-spacing:.045em!important;line-height:1.48!important}
+ #gentleTourCard .tour-kicker{font-size:11px!important;letter-spacing:.19em!important}
+ #gentleTourCard button{font-size:11px!important;letter-spacing:.035em!important;min-height:28px!important}
+ .gentle-tour-target{position:relative!important;z-index:10020!important;outline:2px solid #ffe2a0!important;outline-offset:3px!important;background-color:#f3c96b18!important;box-shadow:0 0 0 2px #f4d18b99,0 0 14px 6px #f4d18bcc,0 0 30px 12px #dca64a99,inset 0 0 14px #f4d18b55!important;animation:tourGoldPulse 1.6s ease-in-out infinite!important}
+ #welcomeOverlay .welcome-orbit i:after{width:66px!important;opacity:.98!important;filter:blur(4.5px)!important;background:linear-gradient(90deg,transparent 0%,#dca64a22 18%,#e7b65a88 68%,#fff0bfcc 100%)!important}
+ #welcomeOverlay .welcome-orbit i+i:after{opacity:.9!important}
+ `;
+ document.head.append(clarityStyle);
  const help=document.createElement("button");help.id="gentleHelp";help.type="button";help.title="Подсказки по игре";help.setAttribute("aria-label","Открыть подсказки по игре");help.textContent="?";
  const card=document.createElement("section");card.id="gentleTourCard";card.hidden=true;card.setAttribute("role","dialog");card.setAttribute("aria-live","polite");
  card.innerHTML='<div class="tour-kicker">Коротко об игре</div><h3 class="tour-title"></h3><p class="tour-body"></p><div class="tour-actions"><button type="button" class="tour-skip">Пропустить</button><span class="tour-count"></span><button type="button" class="tour-next">Далее →</button></div>';

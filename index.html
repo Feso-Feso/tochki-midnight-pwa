@@ -2203,6 +2203,95 @@ heartModal?.addEventListener("click",e=>{if(e.target===heartModal)heartModal.cla
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classList.remove("open");roomModal?.classList.remove("open");rulesModal?.classList.remove("open");document.getElementById("appearanceModal")?.classList.remove("open")}});
 
 
+/* Gentle, optional first-visit tour */
+(()=>{
+ const steps=[
+  {id:"titleAppearance",title:"Имя и оформление",body:"Здесь можно указать своё имя и настроить внешний вид игры."},
+  {id:"playerName",title:"Ваше имя",body:"Введите имя, под которым вас будет видеть соперник."},
+  {id:"findMatch",title:"Поиск соперника",body:"Нажмите, чтобы найти игрока для новой партии."},
+  {id:"appColor",title:"Цвет приложения",body:"Здесь меняется общий оттенок оформления."},
+  {id:"gameBgColor",title:"Цвет игрового поля",body:"Выберите фон поля — от спокойных тёмных до более насыщенных оттенков."},
+  {id:"myLineColor",title:"Цвет ваших линий",body:"Выберите цвет линий. Он сохранится и в следующих партиях."},
+  {id:"walkieTalkie",title:"Рация",body:"Удерживайте кнопку R, пока говорите. Отпустите — передача закончится."},
+  {id:"gameReady",title:"Готовность",body:"Когда оба игрока готовы, партия начинается."},
+  {id:"chatInput",title:"Сообщения",body:"Напишите здесь сопернику и отправьте сообщение кнопкой рядом."},
+  {id:"voiceRecord",title:"Голосовое сообщение",body:"Кнопка ● записывает голосовое сообщение. Нажмите ещё раз, чтобы отправить."},
+  {id:"music",title:"Радио",body:"Откройте радио, чтобы выбрать музыку, переключить трек и настроить звук."},
+  {id:"radioPlay",title:"Управление радио",body:"Здесь можно включать и переключать музыку, а также настраивать звучание."},
+  {id:"heartOpen",title:"Послание",body:"Здесь открывается особое послание — небольшой уголок игры."},
+  {id:"rulesJump",title:"Правила игры",body:"Если что-то забыли, правила всегда можно открыть здесь."},
+  {id:"roomJump",title:"Комната и приглашение",body:"Здесь можно открыть комнату, создать её или войти по коду друга."},
+  {id:"roomAction",title:"Создать или войти",body:"Без кода создаётся новая комната. С кодом друга вы войдёте к нему."},
+  {id:"copyRoom",title:"Код комнаты",body:"Этой кнопкой удобно скопировать код и отправить его другу."}
+ ];
+ const style=document.createElement("style");
+ style.textContent=`
+ #gentleHelp{position:fixed;right:14px;bottom:14px;z-index:10020;width:38px;height:38px;min-height:38px;padding:0;border:1px solid #e8c98f66;border-radius:50%;background:#151412dd;color:#e8c98f;font:600 17px Georgia,serif;box-shadow:0 3px 14px #0009;opacity:.78}
+ #gentleHelp:hover{opacity:1}
+ #gentleTourCard{position:fixed;z-index:10021;left:50%;bottom:16px;transform:translateX(-50%);width:min(340px,calc(100vw - 28px));padding:13px 15px 12px;border:1px solid #d5b77b55;border-radius:13px;background:linear-gradient(145deg,#22201def,#111214f5);box-shadow:0 12px 38px #000b,inset 0 1px #fff2;color:#e9e4d8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1.45 system-ui,sans-serif}
+ #gentleTourCard[hidden]{display:none}
+ #gentleTourCard .tour-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c9ae7b;margin-bottom:4px}
+ #gentleTourCard .tour-title{font:400 16px/1.3 Georgia,serif;color:#f0d7a4;margin:0 0 4px}
+ #gentleTourCard .tour-body{color:#c4c0b7;margin:0 0 11px}
+ #gentleTourCard .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #gentleTourCard button{min-height:32px;padding:6px 11px;font-size:12px;border-radius:8px}
+ #gentleTourCard .tour-next{border-color:#c8a86d88;color:#f3dfb8;background:linear-gradient(180deg,#5b4b32,#29231b)}
+ #gentleTourCard .tour-skip{border-color:#ffffff20;background:#ffffff08;color:#aeb0b1;box-shadow:none}
+ .gentle-tour-target{position:relative!important;z-index:10019!important;outline:1px solid #e8c98f!important;outline-offset:4px!important;box-shadow:0 0 0 5px #e8c98f20,0 0 18px #e8c98f55!important;border-radius:8px!important}
+ @media(max-width:520px){#gentleTourCard{bottom:10px;padding:11px 13px}#gentleHelp{right:10px;bottom:10px}}
+ @media(prefers-reduced-motion:no-preference){#gentleTourCard{animation:gentleTourIn .22s ease-out}@keyframes gentleTourIn{from{opacity:0;transform:translate(-50%,7px)}to{opacity:1;transform:translate(-50%,0)}}}
+ `;
+ document.head.append(style);
+ const help=document.createElement("button");help.id="gentleHelp";help.type="button";help.title="Подсказки по игре";help.setAttribute("aria-label","Открыть подсказки по игре");help.textContent="?";
+ const card=document.createElement("section");card.id="gentleTourCard";card.hidden=true;card.setAttribute("role","dialog");card.setAttribute("aria-live","polite");
+ card.innerHTML='<div class="tour-kicker">Коротко об игре</div><h3 class="tour-title"></h3><p class="tour-body"></p><div class="tour-actions"><button type="button" class="tour-skip">Пропустить</button><span class="tour-count"></span><button type="button" class="tour-next">Далее →</button></div>';
+ document.body.append(help,card);
+ let index=0,active=false;
+ const title=card.querySelector(".tour-title"),body=card.querySelector(".tour-body"),count=card.querySelector(".tour-count"),next=card.querySelector(".tour-next");
+ const closeModal=id=>document.getElementById(id)?.classList.remove("open");
+ const openModal=id=>document.getElementById(id)?.classList.add("open");
+ function clearTarget(){document.querySelectorAll(".gentle-tour-target").forEach(el=>el.classList.remove("gentle-tour-target"))}
+ function show(){
+  if(!active)return;
+  clearTarget();
+  const step=steps[index],target=document.getElementById(step.id);
+  if(!target){finish(false);return}
+  if(["playerName","findMatch","appColor","gameBgColor","myLineColor"].includes(step.id))openModal("appearanceModal");
+  if(step.id==="radioPlay")openModal("radioModal");
+  if(["roomAction","copyRoom"].includes(step.id))openModal("roomModal");
+  target.scrollIntoView?.({behavior:"smooth",block:"center",inline:"nearest"});
+  target.classList.add("gentle-tour-target");
+  title.textContent=step.title;body.textContent=step.body;
+  count.textContent=(index+1)+" / "+steps.length;
+  next.textContent=index===steps.length-1?"Готово":"Далее →";
+  card.hidden=false;
+ }
+ function finish(markSeen=true){
+  active=false;card.hidden=true;clearTarget();
+  closeModal("appearanceModal");closeModal("radioModal");closeModal("roomModal");
+  if(markSeen)gameStore.setItem("dots_tour_seen","1");
+ }
+ function advance(){
+  const current=steps[index]?.id;
+  if(current==="titleAppearance")document.getElementById("titleAppearance")?.click();
+  if(current==="myLineColor")closeModal("appearanceModal");
+  if(current==="music")openModal("radioModal");
+  if(current==="radioPlay")closeModal("radioModal");
+  if(current==="roomJump")openModal("roomModal");
+  if(current==="copyRoom")closeModal("roomModal");
+  index++;
+  if(index>=steps.length){finish(true);return}
+  show();
+ }
+ next.addEventListener("click",advance);
+ card.querySelector(".tour-skip").addEventListener("click",()=>finish(true));
+ help.addEventListener("click",()=>{index=0;active=true;show()});
+ const begin=()=>{if(gameStore.getItem("dots_tour_seen")!=="1"){index=0;active=true;show()}};
+ window.addEventListener("load",()=>setTimeout(begin,7200),{once:true});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)finish(true)});
+})();
+
+
 </script>
 <script>
 if ('serviceWorker' in navigator) {

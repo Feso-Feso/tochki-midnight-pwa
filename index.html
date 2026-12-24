@@ -552,10 +552,12 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #welcomeOverlay span{display:block;color:#e8c98f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.55rem,4.8vw,2.45rem);font-weight:200;letter-spacing:.13em;text-align:center;text-shadow:0 0 5px #e8bd6844,0 0 15px #d6a85b55,0 0 30px #c18b4933;opacity:.88;animation:welcomeGlow 4s ease-in-out infinite alternate}
 @keyframes welcomeGlow{from{opacity:.68;text-shadow:0 0 5px #e8bd6833,0 0 14px #d6a85b44}to{opacity:.94;text-shadow:0 0 7px #f0d7a066,0 0 20px #d6a85b77,0 0 34px #c18b4944}}
 #welcomeOverlay span{position:relative;z-index:2}
-#welcomeOverlay .welcome-orbit{position:absolute;z-index:1;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);border-radius:50%;transform:translate(-50%,-50%);animation:welcomeOrbitSpin 19s linear infinite;pointer-events:none}
-#welcomeOverlay .welcome-orbit i{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff0c1 0%,#eac06d 16%,#c58a38 43%,#8b551f 72%,#583312 100%);opacity:.48;box-shadow:inset 0 0 5px 2px #fff0b977,inset -3px -4px 7px #44220c99,0 0 7px 3px #e6b65f99,0 0 22px 9px #c58a3866,0 0 38px 14px #9a5c2844}
-#welcomeOverlay .welcome-orbit i+ i{top:auto;bottom:0;width:18px;height:18px;margin-left:-9px;opacity:.42;background:radial-gradient(circle at 35% 30%,#fff1c8 0%,#e8bd70 17%,#c58a3d 44%,#87521f 74%,#4a2b12 100%);box-shadow:inset 0 0 5px 2px #fff0bd77,inset -3px -4px 7px #44220c99,0 0 7px 3px #e6b65f88,0 0 22px 9px #c58a3860,0 0 38px 14px #9a5c2840}
+#welcomeOverlay .welcome-orbit{position:absolute;z-index:1;left:50%;top:50%;width:min(86vw,86vh);height:min(86vw,86vh);border-radius:50%;transform:translate(-50%,-50%);animation:welcomeOrbitSpin 15s linear infinite;pointer-events:none}
+#welcomeOverlay .welcome-orbit i{position:absolute;left:50%;top:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff8df 0%,#f2cd7e 16%,#c58a38 43%,#8b551f 72%,#583312 100%);opacity:.58;box-shadow:inset 0 0 6px 2px #fff0b9cc,inset -3px -4px 7px #44220c99,0 0 8px 3px #e6b65fbb,0 0 25px 10px #c58a3888,0 0 42px 16px #9a5c2866}
+#welcomeOverlay .welcome-orbit i+ i{top:auto;bottom:0;width:22px;height:22px;margin-left:-11px;opacity:.52;background:radial-gradient(circle at 35% 30%,#fff8df 0%,#f0ca7a 17%,#c58a3d 44%,#87521f 74%,#4a2b12 100%);box-shadow:inset 0 0 6px 2px #fff0bdcc,inset -3px -4px 7px #44220c99,0 0 8px 3px #e6b65fbb,0 0 25px 10px #c58a3888,0 0 42px 16px #9a5c2866}
 @keyframes welcomeOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+#welcomeOverlay .welcome-orbit i:after{content:"";position:absolute;right:72%;top:50%;width:34px;height:10px;transform:translateY(-50%) rotate(-12deg);transform-origin:right center;border-radius:50%;background:linear-gradient(90deg,transparent 0%,#dca64a08 18%,#e7b65a66 68%,#fff0bf99 100%);filter:blur(4px);opacity:.72;pointer-events:none}
+#welcomeOverlay .welcome-orbit i+ i:after{transform:translateY(-50%) rotate(168deg);opacity:.62}
 @media(prefers-reduced-motion:reduce){#welcomeOverlay span{animation:none}#welcomeOverlay .welcome-orbit{animation:none}}
 /* Compact footer and lightweight radio rendering for slower phones */
 body{padding-bottom:0}
@@ -600,7 +602,7 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
 @media(max-width:520px){#gentleTourCard{width:calc(100vw - 24px);padding:17px 15px}footer{padding:0!important}}
 
 </style>
-</head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><div class="welcome-orbit" aria-hidden="true"><i></i><i></i></div><span><i class="welcome-dot" aria-hidden="true"></i> Приветствую, Друг <i class="welcome-dot" aria-hidden="true"></i></span></div><header class="site-header">
+</head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><div class="welcome-orbit" aria-hidden="true"><i></i><i></i></div><span>· Приветствую, Друг <i class="welcome-dot" aria-hidden="true"></i></span></div><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
 <button id="chatJump" class="nav-icon chat-launch" title="Чат" aria-label="Открыть чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></svg></button>
@@ -695,6 +697,7 @@ function releaseWelcomeSequence(){
  if(welcomeSequenceTimer)return;
  welcomeSequenceTimer=setTimeout(()=>{
   welcomeAudioReleased=true;
+  window.__dotsWelcomeFinished=true;
   document.dispatchEvent(new Event("dots:welcome-finished"));
   if(typeof startRadioAutomatically==="function"&&radioReady){
    Promise.resolve(startRadioAutomatically()).then(()=>{
@@ -2298,13 +2301,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  style.textContent=`
  #gentleHelp{position:fixed;right:14px;bottom:14px;z-index:10020;width:38px;height:38px;min-height:38px;padding:0;border:1px solid #e8c98f66;border-radius:50%;background:#151412dd;color:#e8c98f;font:600 17px Georgia,serif;box-shadow:0 3px 14px #0009;opacity:.78}
  #gentleHelp:hover{opacity:1}
-  #gentleTourCard{position:fixed;z-index:10021;left:50%;top:50%;transform:translateX(-50%);width:min(260px,calc(100vw - 42px));max-height:22dvh;overflow:auto;padding:7px 9px 6px;text-align:center;border:1px solid #e8c98f44;border-radius:10px;background:rgba(5,7,9,.36);box-shadow:0 2px 9px #0004,inset 0 1px #ffffff0a;color:#f0ede6;backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);font:11px/1.3 system-ui,sans-serif}
+  #gentleTourCard{position:fixed;z-index:10021;left:50%;top:50%;transform:translateX(-50%);width:min(248px,calc(100vw - 48px));max-height:20dvh;overflow:auto;padding:6px 8px 5px;text-align:center;border:1px solid #e8c98f28;border-radius:9px;background:rgba(5,7,9,.216);box-shadow:0 2px 7px #0002,inset 0 1px #ffffff08;color:#f0ede6;backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px);font:10px/1.25 system-ui,sans-serif}
  #gentleTourCard[hidden]{display:none}
  #gentleTourCard .tour-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e8c47e;margin-bottom:4px;text-shadow:0 0 8px #e8bd6866}
- #gentleTourCard .tour-title{font:400 14px/1.2 Georgia,serif;color:#ffe0a0;text-shadow:0 0 4px #e8bd6888,0 0 9px #c38b3766;margin:0 0 4px}
- #gentleTourCard .tour-body{color:#f0ede6;margin:0 0 6px;font-size:10.5px;line-height:1.3}
+ #gentleTourCard .tour-title{font:400 13px/1.15 Georgia,serif;color:#ffe0a0;text-shadow:0 0 4px #e8bd6888,0 0 9px #c38b3766;margin:0 0 4px}
+ #gentleTourCard .tour-body{color:#f0ede6;margin:0 0 4px;font-size:9.5px;line-height:1.22}
  #gentleTourCard .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
- #gentleTourCard button{min-height:27px;padding:4px 8px;font-size:10px;border-radius:7px}
+ #gentleTourCard button{min-height:24px;padding:3px 7px;font-size:9px;border-radius:6px}
  #gentleTourCard .tour-next{border-color:#e8bd6899;color:#ffe8b8;background:linear-gradient(180deg,#514127,#21190e);box-shadow:0 0 12px #e8bd6844}
  #gentleTourCard .tour-skip{border-color:#ffffff20;background:#ffffff08;color:#aeb0b1;box-shadow:none}
  #gentleTourShade{position:fixed;inset:0;z-index:10018;background:transparent;pointer-events:none}
@@ -2369,10 +2372,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  next.addEventListener("click",advance);
  card.querySelector(".tour-skip").addEventListener("click",()=>finish(true));
  help.addEventListener("click",()=>{index=0;active=true;show()});
- const TOUR_VERSION="dots_tour_v2_seen";
- const begin=()=>{if(gameStore.getItem(TOUR_VERSION)!=="1"){index=0;active=true;show()}};
+ const TOUR_VERSION="dots_tour_v3_seen";
+ let tourStarted=false;
+ const begin=()=>{if(tourStarted)return;tourStarted=true;if(gameStore.getItem(TOUR_VERSION)!=="1"){index=0;active=true;show()}};
  document.addEventListener("dots:welcome-finished",begin,{once:true});
- if(welcomeDismissed) setTimeout(begin,2000);
+ if(window.__dotsWelcomeFinished){setTimeout(begin,0)}else{
+  const waitForWelcome=()=>{if(window.__dotsWelcomeFinished)begin();else setTimeout(waitForWelcome,250)};
+  waitForWelcome();
+ }
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)finish(true)});
 })();
 

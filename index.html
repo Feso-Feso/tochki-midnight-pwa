@@ -552,11 +552,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #welcomeOverlay span{display:block;color:#e8c98f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.55rem,4.8vw,2.45rem);font-weight:200;letter-spacing:.13em;text-align:center;text-shadow:0 0 5px #e8bd6844,0 0 15px #d6a85b55,0 0 30px #c18b4933;opacity:.88;animation:welcomeGlow 4s ease-in-out infinite alternate}
 @keyframes welcomeGlow{from{opacity:.68;text-shadow:0 0 5px #e8bd6833,0 0 14px #d6a85b44}to{opacity:.94;text-shadow:0 0 7px #f0d7a066,0 0 20px #d6a85b77,0 0 34px #c18b4944}}
 #welcomeOverlay span{position:relative;z-index:2}
-#welcomeOverlay .welcome-orbit{position:absolute;z-index:1;left:50%;top:50%;width:min(86vw,86vh);height:min(86vw,86vh);border-radius:50%;transform:translate(-50%,-50%);animation:welcomeOrbitSpin 15s linear infinite;pointer-events:none}
-#welcomeOverlay .welcome-orbit i{position:absolute;left:50%;top:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff8df 0%,#f2cd7e 16%,#c58a38 43%,#8b551f 72%,#583312 100%);opacity:.58;box-shadow:inset 0 0 6px 2px #fff0b9cc,inset -3px -4px 7px #44220c99,0 0 8px 3px #e6b65fbb,0 0 25px 10px #c58a3888,0 0 42px 16px #9a5c2866}
-#welcomeOverlay .welcome-orbit i+ i{top:auto;bottom:0;width:22px;height:22px;margin-left:-11px;opacity:.52;background:radial-gradient(circle at 35% 30%,#fff8df 0%,#f0ca7a 17%,#c58a3d 44%,#87521f 74%,#4a2b12 100%);box-shadow:inset 0 0 6px 2px #fff0bdcc,inset -3px -4px 7px #44220c99,0 0 8px 3px #e6b65fbb,0 0 25px 10px #c58a3888,0 0 42px 16px #9a5c2866}
+#welcomeOverlay .welcome-orbit{position:absolute;z-index:1;left:50%;top:50%;width:min(86vw,86vh);height:min(86vw,86vh);border-radius:50%;transform:translate(-50%,-50%);animation:welcomeOrbitSpin 10s linear infinite;pointer-events:none}
+#welcomeOverlay .welcome-orbit i{position:absolute;left:50%;top:0;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff8df 0%,#f2cd7e 16%,#c58a38 43%,#8b551f 72%,#583312 100%);opacity:.493;box-shadow:inset 0 0 6px 2px #fff0b9cc,inset -3px -4px 7px #44220c99,0 0 8px 3px #e6b65fbb,0 0 25px 10px #c58a3888,0 0 42px 16px #9a5c2866}
+#welcomeOverlay .welcome-orbit i+ i{top:auto;bottom:0;width:44px;height:44px;margin-left:-22px;opacity:.442;background:radial-gradient(circle at 35% 30%,#fff8df 0%,#f0ca7a 17%,#c58a3d 44%,#87521f 74%,#4a2b12 100%);box-shadow:inset 0 0 6px 2px #fff0bdcc,inset -3px -4px 7px #44220c99,0 0 8px 3px #e6b65fbb,0 0 25px 10px #c58a3888,0 0 42px 16px #9a5c2866}
 @keyframes welcomeOrbitSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-#welcomeOverlay .welcome-orbit i:after{content:"";position:absolute;right:72%;top:50%;width:34px;height:10px;transform:translateY(-50%) rotate(-12deg);transform-origin:right center;border-radius:50%;background:linear-gradient(90deg,transparent 0%,#dca64a08 18%,#e7b65a66 68%,#fff0bf99 100%);filter:blur(4px);opacity:.72;pointer-events:none}
+#welcomeOverlay .welcome-orbit i:after{content:"";position:absolute;right:72%;top:50%;width:44px;height:10px;transform:translateY(-50%) rotate(-12deg);transform-origin:right center;border-radius:50%;background:linear-gradient(90deg,transparent 0%,#dca64a08 18%,#e7b65a66 68%,#fff0bf99 100%);filter:blur(4px);opacity:.72;pointer-events:none}
 #welcomeOverlay .welcome-orbit i+ i:after{transform:translateY(-50%) rotate(168deg);opacity:.62}
 @media(prefers-reduced-motion:reduce){#welcomeOverlay span{animation:none}#welcomeOverlay .welcome-orbit{animation:none}}
 /* Compact footer and lightweight radio rendering for slower phones */
@@ -583,7 +583,7 @@ footer{padding:10px 0 0;margin-bottom:0}
 #gentleTourCard .tour-title{font-size:15px;line-height:1.15;color:#ffe2a1;text-shadow:0 0 5px #ffe4a8,0 0 15px #e8bd68,0 0 25px #a96d27}
 #gentleTourCard .tour-body{color:#f2eee5;font-size:11px;line-height:1.28;margin-bottom:5px;text-shadow:0 1px 3px #000}
 #gentleTourCard .tour-count{color:#e8bd68}
-#gentleTourShade{background:transparent!important;pointer-events:none!important}
+#gentleTourShade{background:rgba(0,0,0,.62)!important;pointer-events:none!important}
 .gentle-tour-target{outline:1px solid #f3cf86!important;outline-offset:2px!important;box-shadow:0 0 0 1px #e8bd6844,0 0 9px 3px #f4d18b99!important;animation:tourGoldPulse 2.1s ease-in-out infinite!important}
 footer{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;padding:0!important;margin:0 auto!important;line-height:1;height:auto!important;min-height:0!important}
 .footer-mark{margin:0 auto 0!important;gap:0}
@@ -602,7 +602,7 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
 @media(max-width:520px){#gentleTourCard{width:calc(100vw - 24px);padding:17px 15px}footer{padding:0!important}}
 
 </style>
-</head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><div class="welcome-orbit" aria-hidden="true"><i></i><i></i></div><span>· Приветствую, Друг <i class="welcome-dot" aria-hidden="true"></i></span></div><header class="site-header">
+</head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><div class="welcome-orbit" aria-hidden="true"><i></i><i></i></div><span><i class="welcome-dot" aria-hidden="true"></i> Приветствую, Друг <i class="welcome-dot" aria-hidden="true"></i></span></div><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
 <button id="chatJump" class="nav-icon chat-launch" title="Чат" aria-label="Открыть чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></svg></button>

@@ -585,7 +585,10 @@ footer{padding:3px 0 0!important;margin:0 auto!important;line-height:1.15}
 body{padding-bottom:0!important}
 #radioModal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #radioModal .radio-scene{contain:layout paint;box-shadow:0 8px 24px #000!important;perspective:none!important}
-#radioModal .rain,#radioModal .drop{display:none!important;animation:none!important}
+#radioModal .rain{display:block!important;opacity:.62!important;animation:rainDrift 4.5s linear infinite!important;background:repeating-linear-gradient(102deg,transparent 0 48px,#d8e9f544 49px 50px,transparent 51px 90px)!important}
+#radioModal .drop{display:block!important;animation-name:realDrop!important;animation-duration:var(--dur,5s)!important;animation-timing-function:cubic-bezier(.35,.02,.65,.98)!important;filter:drop-shadow(0 0 2px #c5e5ff66)!important}
+#radioModal .city-lights{animation:cityLightsPulse 3.8s ease-in-out infinite alternate!important}
+@keyframes cityLightsPulse{from{opacity:.55;filter:brightness(.85) drop-shadow(0 0 2px #ffbd62)}to{opacity:1;filter:brightness(1.35) drop-shadow(0 0 8px #ffbd62) drop-shadow(0 0 5px #49dfff)}}
 #radioModal .city-lights{background:radial-gradient(ellipse at 18% 55%,#ffd18a 0 2px,transparent 4px),radial-gradient(ellipse at 36% 32%,#ffe6b4 0 2px,transparent 4px),radial-gradient(ellipse at 55% 65%,#ffc875 0 2px,transparent 4px),radial-gradient(ellipse at 73% 40%,#ffe0a2 0 2px,transparent 4px),radial-gradient(ellipse at 91% 58%,#ffd18a 0 2px,transparent 4px)!important;filter:none!important}
 #radioModal .city:after{background:repeating-linear-gradient(90deg,transparent 0 38px,#ffca6b77 39px 41px,transparent 42px 76px)!important;filter:none!important}
 #radioModal .windshield,#radioModal .dash{filter:none!important;backdrop-filter:none!important}
@@ -2127,8 +2130,9 @@ function startRadioAutomatically(){
   return requestRadioPlay(true);
 }
 function unlockRadio(event){
-  // The first click on either Play button must apply exactly one command.
+  // Browser autoplay policies may allow a silent start only; enable sound on the first gesture.
   if(event.target?.closest?.("#radioHeaderPlay,#radioPlay"))return;
+  if(radio.dataset.autoStarted==="muted"&&!radio.paused){radio.muted=false;radio.dataset.autoStarted="playing";fadeRadioIn();disarmRadioUnlock();return}
   startRadioAutomatically();
 }
 function toggleRadioPlayback(){
@@ -2149,6 +2153,9 @@ document.addEventListener("pointerdown",unlockRadio);
 document.addEventListener("keydown",unlockRadio);
 document.addEventListener("touchstart",unlockRadio,{passive:true});
 syncRadioButtons();loadRadioList();
+// Try to begin as soon as the game opens. If audible autoplay is blocked, start muted
+// and enable the soundtrack on the first user gesture (browser security requirement).
+setTimeout(async()=>{if(radio.dataset.autoStarted!=="pending")return;await startRadioAutomatically();if(radio.paused){radio.muted=true;try{await radio.play();radio.dataset.autoStarted="muted"}catch{radio.dataset.autoStarted="blocked"}}},250);
 document.getElementById("music").onclick=()=>{document.getElementById("radioModal").classList.add("open");document.getElementById("radioTrackLabel").textContent=musicFiles.length?musicFiles[musicIndex]:"MIDNIGHT RADIO · LOADING"};
 document.getElementById("radioClose").onclick=()=>document.getElementById("radioModal").classList.remove("open");
 function refillShuffle(){shuffleQueue=musicFiles.map((_,i)=>i).filter(i=>i!==musicIndex);for(let i=shuffleQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleQueue[i],shuffleQueue[j]]=[shuffleQueue[j],shuffleQueue[i]]}}
@@ -2300,8 +2307,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  function show(){
   if(!active)return;
   clearTarget();
-  const step=steps[index],target=document.getElementById(step.id);
-  if(!target){finish(false);return}
+  let step=steps[index],target=document.getElementById(step.id);
+  while(!target&&index<steps.length-1){index++;step=steps[index];target=document.getElementById(step.id)}
+  if(!target){title.textContent="Обучение";body.textContent="Основные элементы игры доступны на экране. Нажмите «Готово», чтобы закрыть подсказки.";count.textContent="";next.textContent="Готово";shade.hidden=false;card.hidden=false;return}
   if(["playerName","findMatch","appColor","gameBgColor","myLineColor"].includes(step.id))openModal("appearanceModal");
   if(step.id==="radioPlay")openModal("radioModal");
   if(["roomAction","copyRoom"].includes(step.id))openModal("roomModal");
@@ -2333,7 +2341,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  card.querySelector(".tour-skip").addEventListener("click",()=>finish(true));
  help.addEventListener("click",()=>{index=0;active=true;show()});
  const begin=()=>{if(gameStore.getItem("dots_tour_seen")!=="1"){index=0;active=true;show()}};
- window.addEventListener("load",()=>setTimeout(begin,7200),{once:true});
+ if(document.readyState==="complete")setTimeout(begin,1800);else window.addEventListener("load",()=>setTimeout(begin,1800),{once:true});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)finish(true)});
 })();
 

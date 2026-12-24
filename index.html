@@ -552,6 +552,19 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #welcomeOverlay span{display:block;color:#e8c98f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.55rem,4.8vw,2.45rem);font-weight:200;letter-spacing:.13em;text-align:center;text-shadow:0 0 5px #e8bd6844,0 0 15px #d6a85b55,0 0 30px #c18b4933;opacity:.88;animation:welcomeGlow 4s ease-in-out infinite alternate}
 @keyframes welcomeGlow{from{opacity:.68;text-shadow:0 0 5px #e8bd6833,0 0 14px #d6a85b44}to{opacity:.94;text-shadow:0 0 7px #f0d7a066,0 0 20px #d6a85b77,0 0 34px #c18b4944}}
 @media(prefers-reduced-motion:reduce){#welcomeOverlay span{animation:none}}
+/* Compact footer and lightweight radio rendering for slower phones */
+body{padding-bottom:0}
+footer{padding:10px 0 0;margin-bottom:0}
+.footer-mark{margin:5px auto 0}
+#radioModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:#030405f5}
+#radioModal .radio-scene{box-shadow:0 12px 35px #000}
+#radioModal .rain{animation:none;background:repeating-linear-gradient(104deg,transparent 0 54px,#c5d8e322 55px 56px,transparent 57px 110px)}
+#radioModal .drop{display:none;animation:none}
+#radioModal .city-lights{background:repeating-linear-gradient(90deg,transparent 0 19px,#ffd18a66 20px 22px,transparent 23px 42px);opacity:.55;filter:none}
+#radioModal .city:after{background:repeating-linear-gradient(90deg,transparent 0 34px,#ffca6b88 35px 37px,transparent 38px 70px);filter:none}
+#radioModal .windshield,#radioModal .dash{filter:none;backdrop-filter:none}
+#gentleTourCard .tour-actions{justify-content:space-between}
+#gentleTourCard .tour-count{color:#d7c49f}
 </style>
 </head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><span>Приветствую, Друг</span></div><header class="site-header">
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
@@ -564,7 +577,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 </nav></header><main>
 
 <section class="panel" id="gamePanel"><h2 class="game-heading">Игровое поле <button id="gameReady" class="game-ready" type="button" aria-pressed="false">ГОТОВ</button><span class="talk-pair"><span id="talkIndicator" class="talk-indicator" aria-hidden="true">!</span><button id="walkieTalkie" aria-pressed="false" aria-label="Рация. Удерживайте, чтобы говорить" class="walkie-talkie" type="button" title="Зажмите для передачи голоса">R</button></span></h2><div class="score"><span class="player"><i class="swatch p1"></i> Игрок 1: <b id="s1">0</b></span><span class="player"><i class="swatch p2"></i> Игрок 2: <b id="s2">0</b></span><span id="seat">Вы: —</span></div><div class="status" id="status">Если поле пустое, откройте файл в браузере Chrome через «Открыть с помощью». Для игры нужен JavaScript.</div><div id="chatToast" class="chat-toast" aria-live="polite"></div><div id="playerIntro" class="player-intro" aria-live="assertive"></div><div id="turnAlert" class="turn-alert" aria-hidden="true"></div><div id="winner" role="status" aria-live="polite"></div><div id="board"></div><div class="actions"><button class="secondary" id="reset">Новая партия</button><button id="copyBoard" title="Скопировать код комнаты">Скопировать код комнаты</button></div></section>
-<section class="panel" id="chatPanel"><h2>Чат комнаты</h2><div class="small">Чат для двух игроков этой комнаты.</div><div class="chatbox" id="chatMessages" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="400" autocomplete="off" aria-label="Сообщение сопернику" placeholder="Написать сопернику…"><button type="button" id="voiceRecord" class="voice-btn" title="Записать голосовое сообщение">●</button><button type="submit">Отправить</button></form><div class="small" id="voiceHint" role="status" aria-live="polite">Нажмите ● для записи, ещё раз для отправки. Через 8 секунд запись отправится сама.</div></section></main><div id="appearanceModal" class="feature-modal" aria-modal="true" role="dialog" aria-label="Оформление игры"><div class="feature-card"><button class="feature-close" id="appearanceClose" type="button">×</button><section class="panel" id="appearancePanel"><h2>Оформление игры</h2><label class="appearance-name">Ваше имя<input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Введите имя"></label><button id="findMatch" type="button" class="room-action appearance-match">НАЙТИ СОПЕРНИКА</button><div class="appearance-grid"><label>Цвет основного приложения<select id="appColor"></select></label><label>Цвет поля<select id="gameBgColor"></select></label><label>Цвет линий<select id="myLineColor"></select></label></div><div id="appearancePreview" aria-hidden="true"><div class="preview-caption">Предпросмотр оформления</div><div class="preview-screen"><div class="preview-top"></div><div class="preview-board"><i class="preview-dot" style="grid-area:2/2"></i><i class="preview-dot" style="grid-area:2/4"></i><i class="preview-dot" style="grid-area:4/2"></i><i class="preview-dot" style="grid-area:4/4"></i><i class="preview-dot" style="grid-area:3/3"></i></div><div class="preview-footer"><i></i><i></i><i></i></div></div></div><p class="small" id="appearanceHint">Изменения оформления применяются автоматически при выборе цвета.</p></section></div></div><footer>Made with ♡ under the midnight sky
+<section class="panel" id="chatPanel"><h2>Чат комнаты</h2><div class="small">Чат для двух игроков этой комнаты.</div><div class="chatbox" id="chatMessages" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="400" autocomplete="off" aria-label="Сообщение сопернику" placeholder="Написать сопернику…"><button type="button" id="voiceRecord" class="voice-btn" title="Записать голосовое сообщение">●</button><button type="submit">Отправить</button></form><div class="small" id="voiceHint" role="status" aria-live="polite">Нажмите ●, чтобы начать запись. После остановки нажмите «Отправить».</div></section></main><div id="appearanceModal" class="feature-modal" aria-modal="true" role="dialog" aria-label="Оформление игры"><div class="feature-card"><button class="feature-close" id="appearanceClose" type="button">×</button><section class="panel" id="appearancePanel"><h2>Оформление игры</h2><label class="appearance-name">Ваше имя<input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Введите имя"></label><button id="findMatch" type="button" class="room-action appearance-match">НАЙТИ СОПЕРНИКА</button><div class="appearance-grid"><label>Цвет основного приложения<select id="appColor"></select></label><label>Цвет поля<select id="gameBgColor"></select></label><label>Цвет линий<select id="myLineColor"></select></label></div><div id="appearancePreview" aria-hidden="true"><div class="preview-caption">Предпросмотр оформления</div><div class="preview-screen"><div class="preview-top"></div><div class="preview-board"><i class="preview-dot" style="grid-area:2/2"></i><i class="preview-dot" style="grid-area:2/4"></i><i class="preview-dot" style="grid-area:4/2"></i><i class="preview-dot" style="grid-area:4/4"></i><i class="preview-dot" style="grid-area:3/3"></i></div><div class="preview-footer"><i></i><i></i><i></i></div></div></div><p class="small" id="appearanceHint">Изменения оформления применяются автоматически при выборе цвета.</p></section></div></div><footer>Made with ♡ under the midnight sky
 <div class="footer-mark" aria-label="Инопланетянин 4B зарегистрированный знак">
 <svg class="footer-alien" viewBox="0 0 100 100" role="img" aria-label="Лицо инопланетянина">
 <path d="M50 4C24 4 7 24 8 51c1 24 24 44 42 45 18-1 41-21 42-45C93 24 76 4 50 4Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1507,7 +1520,7 @@ document.getElementById("chatForm").addEventListener("submit",async e=>{
   }finally{sendingText=false}
 });
 const voiceBtn=document.getElementById("voiceRecord"),voiceHint=document.getElementById("voiceHint");
-let recording=null,voicePending=false,voiceJob=0;
+let recording=null,voicePending=false,voiceJob=0,voiceDraft=null;
 voiceBtn.setAttribute("aria-label","Записать голосовое сообщение");
 function recorderFor(stream){
   const formats=remoteWebm?["audio/webm;codecs=opus","audio/mp4","audio/webm"]:["audio/mp4","audio/webm;codecs=opus","audio/webm"];
@@ -1522,7 +1535,7 @@ function recorderFor(stream){
 }
 // Decode on the sending device. Older recipients can play mono PCM without WebM.
 function voiceWav(samples,rate){
-  const count=Math.min(samples.length,rate*8);
+  const count=Math.min(samples.length,rate*15);
   const bytes=new ArrayBuffer(44+count*2),view=new DataView(bytes);
   const ascii=(offset,s)=>{for(let i=0;i<s.length;i++)view.setUint8(offset+i,s.charCodeAt(i))};
   const u32=(i,n)=>view.setUint32(i,n,true),u16=(i,n)=>view.setUint16(i,n,true);
@@ -1544,7 +1557,7 @@ async function prepareVoice(blob){
   }
   if(decoded&&decoded.sampleRate===rate){
     const samples=decoded.getChannelData(0);
-    if(decoded.duration<.18)throw new Error("Слишком короткая запись. Скажите несколько слов и нажмите ■.");
+    if(decoded.duration<.18)throw new Error("Слишком короткая запись. Скажите несколько слов и нажмите «Отправить».");
     let peak=0;
     for(const v of samples)peak=Math.max(peak,Math.abs(v));
     if(peak<.0001)throw new Error("В записи тишина. Проверьте микрофон и повторите.");
@@ -1579,12 +1592,20 @@ function endVoice(rec){
   finishVoiceUI(rec);
 }
 function cancelVoice(){
-  ++voiceJob;
+  ++voiceJob;voiceDraft=null;voiceBtn.disabled=false;voiceBtn.textContent="●";voiceBtn.setAttribute("aria-label","Записать голосовое сообщение");
   if(recording){recording.cancelled=true;endVoice(recording)}
   if(voicePending)voiceHint.textContent="Запись отменена.";
   voicePending=false;
 }
 voiceBtn.addEventListener("click",async()=>{
+  if(voiceDraft){
+    if(voicePending||needsRoom()||!seat)return;
+    const draft=voiceDraft,job=voiceJob,session=roomSession;voicePending=true;voiceBtn.disabled=true;voiceBtn.textContent="…";voiceHint.textContent="Отправляем голосовое сообщение…";
+    try{const audio=await audioData(draft);if(job!==voiceJob||session!==roomSession)return;const ok=await sendChatPayload({audio,text:""});if(job!==voiceJob||session!==roomSession)return;if(ok){voiceDraft=null;voiceHint.textContent="Голосовое сообщение отправлено.";rtcSignal({kind:"chat-update",version:roomState.version});}else{voiceHint.textContent="Не удалось отправить. Нажмите «Отправить» ещё раз."}}
+    catch(e){if(job===voiceJob)voiceHint.textContent=e.message||"Не удалось отправить запись."}
+    finally{if(job===voiceJob){voicePending=false;voiceBtn.disabled=false;if(voiceDraft){voiceBtn.textContent="Отправить";voiceBtn.setAttribute("aria-label","Отправить голосовое сообщение")}else{voiceBtn.textContent="●";voiceBtn.setAttribute("aria-label","Записать голосовое сообщение")}}}
+    return;
+  }
   if(recording){endVoice(recording);return}
   if(voicePending||needsRoom()||!seat)return;
   if(talkHeld||talkPressed||rtcRequest){voiceNotice("Отпустите R и дождитесь разрешения на микрофон.");return}
@@ -1614,24 +1635,18 @@ voiceBtn.addEventListener("click",async()=>{
       try{
         const type=parts[0]?.type||device.mimeType||"audio/webm";
         const blob=await prepareVoice(new Blob(parts,{type}));
-        const audio=await audioData(blob);
         if(!current()||rec.cancelled)return;
-        const ok=await sendChatPayload({audio,text:""});
-        if(!current())return;
-        if(ok){
-          voiceHint.textContent="Голосовое сообщение отправлено.";
-          // Only a version hint, never a recording, travels over the public signal channel.
-          rtcSignal({kind:"chat-update",version:roomState.version});
-        }else voiceNotice("Не удалось отправить голосовое сообщение. Проверьте соединение.");
+        voiceDraft=blob;voicePending=false;voiceBtn.disabled=false;voiceBtn.textContent="Отправить";voiceBtn.setAttribute("aria-label","Отправить голосовое сообщение");
+        voiceHint.textContent="Запись готова. Нажмите «Отправить», чтобы передать её сопернику.";
       }catch(e){if(current())voiceNotice(e.message||"Не удалось обработать запись.")}
       finally{if(current())voicePending=false}
     };
-    device.start();recording=rec;
+    device.start(250);recording=rec;
     setRadioDucked(true);
     voiceBtn.textContent="■";voiceBtn.classList.add("recording");
-    voiceBtn.setAttribute("aria-label","Закончить запись и отправить");
-    voiceHint.textContent="Идёт запись. Нажмите ■ для отправки или подождите 8 секунд.";
-    rec.timer=setTimeout(()=>{if(recording===rec)endVoice(rec)},8000);
+    voiceBtn.setAttribute("aria-label","Остановить запись");
+    voiceHint.textContent="Идёт запись · максимум 15 секунд. Нажмите ■, когда закончите.";
+    rec.timer=setTimeout(()=>{if(recording===rec)endVoice(rec)},15000);
   }catch(e){
     stream?.getTracks().forEach(t=>t.stop());
     if(current())voiceNotice(stream?"Не удалось начать запись. Попробуйте открыть игру в Chrome или Safari.":micProblem(e));
@@ -1692,7 +1707,7 @@ function leaveLocal(){
   roomState=null;roomCode="";seat=0;movePending="";
   clearTurnAlert();
   document.getElementById("chatInput").value="";
-  voiceHint.textContent="Нажмите ● для записи, ещё раз для отправки. Через 8 секунд запись отправится сама.";
+  voiceHint.textContent="Нажмите ●, чтобы начать запись. После остановки нажмите «Отправить».";
 }
 async function connect(codeIn,creating=false,searchId=null){
   const valid=()=>searchId===null||searching&&searchId===searchGeneration;
@@ -2042,7 +2057,7 @@ function startSearching(){
 }
 findMatchBtn?.addEventListener("click",startSearching);
 let musicFiles=[],musicIndex=0,radioReady=false,radioError="",shuffleOn=true,shuffleQueue=[],shuffleHistory=[];const radio=typeof Audio==="function"?new Audio():document.createElement("audio");radio.loop=false;radio.volume=0;let radioBaseVolume=0.55,radioDucked=false,terminalSoundActive=false,finalSoundDuckTimer=null,radioVolumeFade=null,radioFadeInFrame=null;function fadeRadioIn(){if(radioFadeInFrame)cancelAnimationFrame(radioFadeInFrame);const start=performance.now(),duration=7200;radio.volume=0;const tick=now=>{const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3),target=radioBaseVolume*(terminalSoundActive?.10:radioDucked?.4:1);radio.volume=Math.max(0,Math.min(1,target*ease));if(t<1)radioFadeInFrame=requestAnimationFrame(tick);else radioFadeInFrame=null};radioFadeInFrame=requestAnimationFrame(tick)}function syncRadioVolume(){const target=radioBaseVolume*(terminalSoundActive?.10:radioDucked?.4:1);if(radioVolumeFade)cancelAnimationFrame(radioVolumeFade);const from=radio.volume,start=performance.now(),duration=terminalSoundActive?260:850;const tick=now=>{const t=Math.min(1,(now-start)/duration),ease=t*t*(3-2*t);radio.volume=Math.max(0,Math.min(1,from+(target-from)*ease));if(t<1)radioVolumeFade=requestAnimationFrame(tick);else radioVolumeFade=null};radioVolumeFade=requestAnimationFrame(tick)}function setRadioDucked(active){radioDucked=!!active;syncRadioVolume()}function duckRadioForFinalSound(duration){terminalSoundActive=true;syncRadioVolume();clearTimeout(finalSoundDuckTimer);finalSoundDuckTimer=setTimeout(()=>{terminalSoundActive=false;syncRadioVolume()},duration)}const radioStatus=document.createElement("p");radioStatus.className="small";radioStatus.id="radioStatus";radioStatus.textContent="Радио: получаем список файлов…";document.getElementById("radioStatusSlot").append(radioStatus);
-async function loadRadioList(){musicFiles=["506.mp3","A Lonely Echo.mp3","After .mp3","Celestial Echoes fastttt.mp3","Cosmic Shadows.mp3","Cry of a Lone Child into the Void.mp3","dead star.mp3","Dead.mp3","deep house 1.mp3","deep house 3.mp3","Desert Odyssey bgm1.mp3","Echoes in the Abyss.mp3","Echoes in the Mist.mp3","Echoes of Eternity SUPER WOWWWW.mp3","Echoes of the Earth.mp3","Echoes of the nowhere 2 .mp3","Eclipse .mp3","Eclipse of Flesh bgm1.mp3","foft) (1).mp3","Green planet bgm1.mp3","how to looking the soul.mp3","Human Skin bgm2.mp3","Inside1.mp3","Kliman.mp3","Lonely Town Melody.mp3","nobody .mp3","nobody here .mp3","nowhere .mp3","Stellar Drift bgm1.mp3","sunshine oculus  (1).mp3","The Void Beckons bgm1.mp3","thoughts about time .mp3","To the live  (1).mp3","Uaeia.mp3","Void's Embrace bgm1.mp3","Whisper of the Wind.mp3","Whispers of the Void.mp3"];radioReady=true;radioError="";musicIndex=1+Math.floor(Math.random()*Math.max(1,musicFiles.length-1));setRadioTrack();refillShuffle();const shuffleBtn=document.getElementById("radioShuffle");shuffleBtn?.classList.add("active");shuffleBtn?.setAttribute("aria-pressed","true");radioStatus.textContent="Перемешивание включено · "+musicFiles.length+" треков";startRadioAutomatically();}
+async function loadRadioList(){musicFiles=["506.mp3","A Lonely Echo.mp3","After .mp3","Celestial Echoes fastttt.mp3","Cosmic Shadows.mp3","Cry of a Lone Child into the Void.mp3","dead star.mp3","Dead.mp3","deep house 1.mp3","deep house 3.mp3","Desert Odyssey bgm1.mp3","Echoes in the Abyss.mp3","Echoes in the Mist.mp3","Echoes of Eternity SUPER WOWWWW.mp3","Echoes of the Earth.mp3","Echoes of the nowhere 2 .mp3","Eclipse .mp3","Eclipse of Flesh bgm1.mp3","foft) (1).mp3","Green planet bgm1.mp3","how to looking the soul.mp3","Human Skin bgm2.mp3","Inside1.mp3","Kliman.mp3","Lonely Town Melody.mp3","nobody .mp3","nobody here .mp3","nowhere .mp3","Stellar Drift bgm1.mp3","sunshine oculus  (1).mp3","The Void Beckons bgm1.mp3","thoughts about time .mp3","To the live  (1).mp3","Uaeia.mp3","Void's Embrace bgm1.mp3","Whisper of the Wind.mp3","Whispers of the Void.mp3"];radioReady=true;radioError="";musicIndex=1+Math.floor(Math.random()*Math.max(1,musicFiles.length-1));setRadioTrack();refillShuffle();const shuffleBtn=document.getElementById("radioShuffle");shuffleBtn?.classList.add("active");shuffleBtn?.setAttribute("aria-pressed","true");radioStatus.textContent="Перемешивание включено · "+musicFiles.length+" треков";}
 function setRadioTrack(){if(!radioReady||!musicFiles.length)return;const path=("game-music./"+musicFiles[musicIndex]).split("/").map(encodeURIComponent).join("/");radio.src=SUPABASE_URL+"/storage/v1/object/public/game-music./"+path;radio.load();radioStatus.textContent="♫ "+(musicIndex+1)+"/"+musicFiles.length+" · "+musicFiles[musicIndex]}
 radio.onended=()=>{if(!radioReady||!musicFiles.length)return;changeTrack(1,true)};
 radio.onerror=()=>{syncRadioButtons();radioStatus.textContent="Не загрузился "+(musicFiles[musicIndex]||"трек")+" (media error "+(radio.error?.code||"?")+")";console.error("Audio media error",radio.error,radio.src)};
@@ -2081,6 +2096,7 @@ async function requestRadioPlay(automatic){
 }
 function startRadioAutomatically(){
   if(!radioReady||!musicFiles.length||!["pending","blocked"].includes(radio.dataset.autoStarted))return;
+  if(!radio.src)setRadioTrack();
   return requestRadioPlay(true);
 }
 function unlockRadio(event){
@@ -2090,6 +2106,7 @@ function unlockRadio(event){
 }
 function toggleRadioPlayback(){
   if(!radioReady){radioStatus.textContent="Список не готов: "+(radioError||"подождите");return}
+  if(!radio.src)setRadioTrack();
   disarmRadioUnlock();
   if(!radio.paused&&!radio.ended&&!radio.error){
     radioStartId++;radio.dataset.autoStarted="paused";radio.pause();
@@ -2108,7 +2125,7 @@ syncRadioButtons();loadRadioList();
 document.getElementById("music").onclick=()=>{document.getElementById("radioModal").classList.add("open");document.getElementById("radioTrackLabel").textContent=musicFiles.length?musicFiles[musicIndex]:"MIDNIGHT RADIO · LOADING"};
 document.getElementById("radioClose").onclick=()=>document.getElementById("radioModal").classList.remove("open");
 function refillShuffle(){shuffleQueue=musicFiles.map((_,i)=>i).filter(i=>i!==musicIndex);for(let i=shuffleQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleQueue[i],shuffleQueue[j]]=[shuffleQueue[j],shuffleQueue[i]]}}
-async function changeTrack(delta,automatic=false){if(!radioReady||!musicFiles.length){radioStatus.textContent="Список треков ещё загружается";return}const playing=!radio.paused;let next;if(shuffleOn){if(delta<0&&shuffleHistory.length){next=shuffleHistory.pop();shuffleQueue.unshift(musicIndex)}else{if(!shuffleQueue.length)refillShuffle();next=shuffleQueue.shift();if(!automatic)shuffleHistory.push(musicIndex)}}else next=(musicIndex+delta+musicFiles.length)%musicFiles.length;musicIndex=next;setRadioTrack();document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];if(playing||automatic){try{await radio.play()}catch(e){radioStatus.textContent="Не удалось переключить трек: "+e.message}}}
+async function changeTrack(delta,automatic=false){if(!radioReady||!musicFiles.length){radioStatus.textContent="Список треков ещё загружается";return}if(!radio.src)setRadioTrack();const playing=!radio.paused;let next;if(shuffleOn){if(delta<0&&shuffleHistory.length){next=shuffleHistory.pop();shuffleQueue.unshift(musicIndex)}else{if(!shuffleQueue.length)refillShuffle();next=shuffleQueue.shift();if(!automatic)shuffleHistory.push(musicIndex)}}else next=(musicIndex+delta+musicFiles.length)%musicFiles.length;musicIndex=next;setRadioTrack();document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];if(playing||automatic){try{await radio.play()}catch(e){radioStatus.textContent="Не удалось переключить трек: "+e.message}}}
 document.getElementById("radioShuffle").onclick=()=>{shuffleOn=!shuffleOn;shuffleHistory=[];if(shuffleOn)refillShuffle();const btn=document.getElementById("radioShuffle");btn.classList.toggle("active",shuffleOn);btn.setAttribute("aria-pressed",String(shuffleOn));radioStatus.textContent=shuffleOn?"Перемешивание включено · без повторов до конца списка":"Обычный порядок воспроизведения"};
 document.getElementById("radioPrev").onclick=()=>changeTrack(-1);document.getElementById("radioNext").onclick=()=>changeTrack(1);document.getElementById("radioHeaderPrev").onclick=()=>changeTrack(-1);document.getElementById("radioHeaderNext").onclick=()=>changeTrack(1);
 document.getElementById("radioModal").addEventListener("click",e=>{if(e.target.id==="radioModal")document.getElementById("radioModal").classList.remove("open")});
@@ -2215,7 +2232,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
   {id:"walkieTalkie",title:"Рация",body:"Удерживайте кнопку R, пока говорите. Отпустите — передача закончится."},
   {id:"gameReady",title:"Готовность",body:"Когда оба игрока готовы, партия начинается."},
   {id:"chatInput",title:"Сообщения",body:"Напишите здесь сопернику и отправьте сообщение кнопкой рядом."},
-  {id:"voiceRecord",title:"Голосовое сообщение",body:"Кнопка ● записывает голосовое сообщение. Нажмите ещё раз, чтобы отправить."},
+  {id:"voiceRecord",title:"Голосовое сообщение",body:"Нажмите ● для записи. Остановите её кнопкой ■, затем нажмите «Отправить»."},
   {id:"music",title:"Радио",body:"Откройте радио, чтобы выбрать музыку, переключить трек и настроить звук."},
   {id:"radioPlay",title:"Управление радио",body:"Здесь можно включать и переключать музыку, а также настраивать звучание."},
   {id:"heartOpen",title:"Послание",body:"Здесь открывается особое послание — небольшой уголок игры."},
@@ -2228,25 +2245,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  style.textContent=`
  #gentleHelp{position:fixed;right:14px;bottom:14px;z-index:10020;width:38px;height:38px;min-height:38px;padding:0;border:1px solid #e8c98f66;border-radius:50%;background:#151412dd;color:#e8c98f;font:600 17px Georgia,serif;box-shadow:0 3px 14px #0009;opacity:.78}
  #gentleHelp:hover{opacity:1}
- #gentleTourCard{position:fixed;z-index:10021;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 28px));padding:11px 14px 10px;border:1px solid #ffffff12;border-radius:11px;background:rgba(5,7,9,.96);box-shadow:0 8px 26px #000b,inset 0 1px #ffffff08;color:#e9e4d8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1.42 system-ui,sans-serif}
+  #gentleTourCard{position:fixed;z-index:10021;left:50%;top:50%;transform:translate(-50%,-50%);width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:16px 18px 14px;text-align:center;border:1px solid #ffffff12;border-radius:11px;background:rgba(5,7,9,.96);box-shadow:0 8px 26px #000b,inset 0 1px #ffffff08;color:#e9e4d8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:13px/1.42 system-ui,sans-serif}
  #gentleTourCard[hidden]{display:none}
- #gentleTourCard .tour-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8cecf2;margin-bottom:4px;text-shadow:0 0 8px #48dce855}
- #gentleTourCard .tour-title{font:400 16px/1.3 Georgia,serif;color:#a8faff;text-shadow:0 0 7px #54f5ff99,0 0 16px #36cfe877;margin:0 0 4px}
+ #gentleTourCard .tour-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e8c47e;margin-bottom:4px;text-shadow:0 0 8px #e8bd6866}
+ #gentleTourCard .tour-title{font:400 17px/1.35 Georgia,serif;color:#ffe0a0;text-shadow:0 0 7px #e8bd68cc,0 0 18px #c38b37aa;margin:0 0 6px}
  #gentleTourCard .tour-body{color:#c4c0b7;margin:0 0 11px}
  #gentleTourCard .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
  #gentleTourCard button{min-height:32px;padding:6px 11px;font-size:12px;border-radius:8px}
- #gentleTourCard .tour-next{border-color:#67e9f088;color:#c9fcff;background:linear-gradient(180deg,#24545a,#102326);box-shadow:0 0 12px #42e9f033}
+ #gentleTourCard .tour-next{border-color:#e8bd6899;color:#ffe8b8;background:linear-gradient(180deg,#514127,#21190e);box-shadow:0 0 12px #e8bd6844}
  #gentleTourCard .tour-skip{border-color:#ffffff20;background:#ffffff08;color:#aeb0b1;box-shadow:none}
- .gentle-tour-target{position:relative!important;z-index:10019!important;outline:2px solid #72f7ff!important;outline-offset:3px!important;box-shadow:0 0 0 9999px rgba(0,0,0,.78),0 0 0 6px rgba(80,240,255,.13),0 0 13px 4px rgba(83,245,255,.78),0 0 30px 9px rgba(42,205,255,.42)!important;border-radius:8px!important;animation:tourNeonPulse 2.25s ease-in-out infinite!important}
- @keyframes tourNeonPulse{0%,100%{outline-color:#62f5ff;box-shadow:0 0 0 9999px rgba(0,0,0,.78),0 0 0 5px rgba(80,240,255,.10),0 0 10px 3px rgba(83,245,255,.58),0 0 22px 7px rgba(42,205,255,.28)}50%{outline-color:#e4ffff;box-shadow:0 0 0 9999px rgba(0,0,0,.82),0 0 0 7px rgba(80,240,255,.22),0 0 18px 7px rgba(125,250,255,.98),0 0 38px 13px rgba(42,205,255,.52)}}
- @media(max-width:520px){#gentleTourCard{width:min(330px,calc(100vw - 24px));padding:10px 12px}#gentleHelp{right:10px;bottom:10px}}
- @media(prefers-reduced-motion:no-preference){#gentleTourCard{animation:gentleTourIn .22s ease-out}@keyframes gentleTourIn{from{opacity:0;transform:translate(-50%,7px)}to{opacity:1;transform:translate(-50%,0)}}}
+ #gentleTourShade{position:fixed;inset:0;z-index:10018;background:rgba(0,0,0,.84);pointer-events:none}
+ .gentle-tour-target{position:relative!important;z-index:10019!important;outline:2px solid #f3cf86!important;outline-offset:4px!important;box-shadow:0 0 0 2px #e8bd6844,0 0 13px 4px #f4d18bbb,0 0 30px 10px #c38b3788!important;border-radius:8px!important;animation:tourGoldPulse 2.25s ease-in-out infinite!important}
+ @keyframes tourGoldPulse{0%,100%{outline-color:#c99546;box-shadow:0 0 0 2px #e8bd6833,0 0 9px 3px #f4d18b88,0 0 22px 7px #c38b3766}50%{outline-color:#fff0c8;box-shadow:0 0 0 3px #e8bd6888,0 0 18px 7px #fff0c8dd,0 0 38px 13px #d5a44a99}}
+ @media(max-width:520px){#gentleTourCard{width:min(350px,calc(100vw - 24px));padding:15px 15px;text-align:center}#gentleHelp{right:10px;bottom:10px}}
+ @media(prefers-reduced-motion:no-preference){#gentleTourCard{animation:gentleTourIn .22s ease-out}@keyframes gentleTourIn{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}}
  `;
  document.head.append(style);
  const help=document.createElement("button");help.id="gentleHelp";help.type="button";help.title="Подсказки по игре";help.setAttribute("aria-label","Открыть подсказки по игре");help.textContent="?";
  const card=document.createElement("section");card.id="gentleTourCard";card.hidden=true;card.setAttribute("role","dialog");card.setAttribute("aria-live","polite");
  card.innerHTML='<div class="tour-kicker">Коротко об игре</div><h3 class="tour-title"></h3><p class="tour-body"></p><div class="tour-actions"><button type="button" class="tour-skip">Пропустить</button><span class="tour-count"></span><button type="button" class="tour-next">Далее →</button></div>';
- document.body.append(help,card);
+ const shade=document.createElement("div");shade.id="gentleTourShade";shade.hidden=true;document.body.append(shade,help,card);
  let index=0,active=false;
  const title=card.querySelector(".tour-title"),body=card.querySelector(".tour-body"),count=card.querySelector(".tour-count"),next=card.querySelector(".tour-next");
  const closeModal=id=>document.getElementById(id)?.classList.remove("open");
@@ -2265,18 +2283,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
   title.textContent=step.title;body.textContent=step.body;
   count.textContent=(index+1)+" / "+steps.length;
   next.textContent=index===steps.length-1?"Готово":"Далее →";
-  card.hidden=false;
-  requestAnimationFrame(()=>{
-   const r=target.getBoundingClientRect(),h=card.getBoundingClientRect().height;
-   const center=Math.max(14,Math.min(innerWidth-14,r.left+r.width/2));
-   let top=r.bottom+12;
-   if(top+h>innerHeight-12)top=r.top-h-12;
-   top=Math.max(12,Math.min(innerHeight-h-12,top));
-   card.style.left=center+"px";card.style.top=top+"px";card.style.transform="translateX(-50%)";
-  });
+  shade.hidden=false;card.hidden=false;card.style.left="50%";card.style.top="50%";card.style.transform="translate(-50%,-50%)";
  }
  function finish(markSeen=true){
-  active=false;card.hidden=true;clearTarget();
+  active=false;card.hidden=true;shade.hidden=true;clearTarget();
   closeModal("appearanceModal");closeModal("radioModal");closeModal("roomModal");
   if(markSeen)gameStore.setItem("dots_tour_seen","1");
  }

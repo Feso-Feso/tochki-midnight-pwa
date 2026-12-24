@@ -569,7 +569,7 @@ footer{padding:10px 0 0;margin-bottom:0}
 <style>
 
 /* Final readability, compact footer and low-cost radio rendering */
-#welcomeOverlay span{color:#ffe2a1;font-weight:250;letter-spacing:.11em;-webkit-text-stroke:1.5px #39200b;paint-order:stroke fill;text-shadow:0 0 2px #fff3d4,0 0 7px #ffd27a,0 0 16px #f0b94f,0 0 32px #d58b28,0 0 52px #a95f18;animation:welcomeInnerGold 2.8s ease-in-out infinite alternate}#welcomeOverlay .welcome-dot{font-style:normal;font-size:1.65em;font-weight:700;line-height:0;vertical-align:-.08em;color:#fff0c4;-webkit-text-stroke:1px #3b210b;text-shadow:0 0 3px #fff1c8,0 0 10px #ffd36d,0 0 24px #e6a43e,0 0 38px #a95f18}
+#welcomeOverlay span{color:#fff0c8;font-weight:250;letter-spacing:.11em;-webkit-text-stroke:1.7px #39200b;paint-order:stroke fill;text-shadow:0 0 2px #fff9e8,0 0 9px #fff0bd,0 0 20px #ffd27a,0 0 38px #f0a92e,0 0 60px #d58b28,0 0 82px #a95f18;animation:welcomeInnerGold 2.8s ease-in-out infinite alternate}#welcomeOverlay .welcome-dot{display:inline-block;font-style:normal;font-size:1.7em;font-weight:800;line-height:.7;vertical-align:middle;transform:translateY(.10em);color:#e6ad53;background:radial-gradient(circle at 50% 58%,#8d501b 0%,#b87527 24%,#f0bd62 53%,#fff0bd 76%,#c47b25 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.15px #3b210b;filter:drop-shadow(0 0 3px #fff0bd) drop-shadow(0 0 9px #ffd36d) drop-shadow(0 0 19px #e6a43e) drop-shadow(0 0 30px #a95f18)}
 @keyframes welcomeInnerGold{from{opacity:.9;text-shadow:0 0 2px #fff0c9,0 0 8px #ffd27a,0 0 18px #f0b94f,0 0 30px #d58b28}to{opacity:1;text-shadow:0 0 3px #fff8df,0 0 11px #fff0b4,0 0 23px #ffc65d,0 0 42px #df982e,0 0 58px #a95f18}}
 #gentleTourCard{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(390px,calc(100vw - 26px));max-height:calc(100dvh - 28px);padding:19px 20px 17px;text-align:center;border-color:#e8bd6833;background:rgba(3,4,5,.97);box-shadow:0 12px 38px #000e,0 0 22px #e8bd6818}
 #gentleTourCard .tour-kicker{color:#e8bd68;text-shadow:0 0 9px #e8bd68aa}
@@ -578,11 +578,11 @@ footer{padding:10px 0 0;margin-bottom:0}
 #gentleTourCard .tour-count{color:#e8bd68}
 #gentleTourShade{background:rgba(0,0,0,.78)}
 .gentle-tour-target{outline:2px solid #f3cf86!important;outline-offset:4px!important;box-shadow:0 0 0 2px #e8bd6844,0 0 14px 5px #f4d18bbb,0 0 32px 12px #c38b3788!important;animation:tourGoldPulse 2.1s ease-in-out infinite!important}
-footer{padding:3px 0 0!important;margin:0 auto!important;line-height:1.15}
+footer{padding:0!important;margin:0 auto!important;line-height:1;height:auto!important;min-height:0!important}
 .footer-mark{margin:2px auto 0!important;gap:0}
 .footer-alien{width:20px;height:20px}
 .footer-mark-4b{line-height:1;margin:0;padding:0}
-body{padding-bottom:0!important}
+body{padding-bottom:0!important;margin-bottom:0!important}footer .footer-mark{margin:0 auto!important;padding:0!important}footer .footer-mark-4b{display:block;line-height:1!important;margin:0!important;padding:0!important}footer{margin-bottom:0!important}
 #radioModal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #radioModal .radio-scene{contain:layout paint;box-shadow:0 8px 24px #000!important;perspective:none!important}
 #radioModal .rain{display:block!important;opacity:.62!important;animation:rainDrift 4.5s linear infinite!important;background:repeating-linear-gradient(102deg,transparent 0 48px,#d8e9f544 49px 50px,transparent 51px 90px)!important}
@@ -592,7 +592,7 @@ body{padding-bottom:0!important}
 #radioModal .city-lights{background:radial-gradient(ellipse at 18% 55%,#ffd18a 0 2px,transparent 4px),radial-gradient(ellipse at 36% 32%,#ffe6b4 0 2px,transparent 4px),radial-gradient(ellipse at 55% 65%,#ffc875 0 2px,transparent 4px),radial-gradient(ellipse at 73% 40%,#ffe0a2 0 2px,transparent 4px),radial-gradient(ellipse at 91% 58%,#ffd18a 0 2px,transparent 4px)!important;filter:none!important}
 #radioModal .city:after{background:repeating-linear-gradient(90deg,transparent 0 38px,#ffca6b77 39px 41px,transparent 42px 76px)!important;filter:none!important}
 #radioModal .windshield,#radioModal .dash{filter:none!important;backdrop-filter:none!important}
-@media(max-width:520px){#gentleTourCard{width:calc(100vw - 24px);padding:17px 15px}footer{padding-top:2px!important}}
+@media(max-width:520px){#gentleTourCard{width:calc(100vw - 24px);padding:17px 15px}footer{padding:0!important}}
 
 </style>
 </head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><span><i class="welcome-dot">·</i> Приветствую, Друг <i class="welcome-dot">·</i></span></div><header class="site-header">
@@ -2323,7 +2323,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  function finish(markSeen=true){
   active=false;card.hidden=true;shade.hidden=true;clearTarget();
   closeModal("appearanceModal");closeModal("radioModal");closeModal("roomModal");
-  if(markSeen)gameStore.setItem("dots_tour_seen","1");
+  if(markSeen){gameStore.setItem("dots_tour_seen","1");gameStore.setItem(TOUR_VERSION,"1");}
  }
  function advance(){
   const current=steps[index]?.id;
@@ -2340,8 +2340,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  next.addEventListener("click",advance);
  card.querySelector(".tour-skip").addEventListener("click",()=>finish(true));
  help.addEventListener("click",()=>{index=0;active=true;show()});
- const begin=()=>{if(gameStore.getItem("dots_tour_seen")!=="1"){index=0;active=true;show()}};
- if(document.readyState==="complete")setTimeout(begin,1800);else window.addEventListener("load",()=>setTimeout(begin,1800),{once:true});
+ const TOUR_VERSION="dots_tour_v2_seen";
+ const begin=()=>{if(gameStore.getItem(TOUR_VERSION)!=="1"){index=0;active=true;show()}};
+ if(document.readyState==="complete")setTimeout(begin,5600);else window.addEventListener("load",()=>setTimeout(begin,5600),{once:true});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)finish(true)});
 })();
 
@@ -2356,7 +2357,4 @@ if ('serviceWorker' in navigator) {
 </script>
 
 
-<script>
-(()=>{if(document.getElementById("quickHelpBtn"))return;const btn=document.createElement("button");btn.id="quickHelpBtn";btn.type="button";btn.textContent="?";btn.setAttribute("aria-label","Открыть обучение");Object.assign(btn.style,{position:"fixed",right:"14px",bottom:"14px",zIndex:"10050",width:"42px",height:"42px",minHeight:"42px",borderRadius:"50%",padding:"0",fontSize:"20px",fontWeight:"700",color:"#ffe0a0",border:"1px solid #e8bd68",background:"#17120b",boxShadow:"0 0 15px #d59a3d88",cursor:"pointer"});const panel=document.createElement("div");panel.hidden=true;panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");Object.assign(panel.style,{position:"fixed",zIndex:"10051",left:"50%",top:"50%",transform:"translate(-50%,-50%)",width:"min(430px,calc(100vw - 28px))",maxHeight:"min(78vh,650px)",overflow:"auto",padding:"22px",borderRadius:"15px",border:"1px solid #e8bd6877",background:"rgba(5,6,7,.98)",color:"#f3eee4",boxShadow:"0 18px 60px #000",textAlign:"left",font:"14px/1.6 system-ui"});panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><strong style="color:#ffe0a0;font:20px Georgia,serif">Обучение игре</strong><button type="button" id="quickHelpClose">✕</button></div><p>Короткая памятка по основным возможностям:</p><ol><li>Нажмите на название игры, чтобы указать имя и настроить оформление.</li><li>Нажмите «Найти соперника» для поиска игрока.</li><li>Выберите цвета приложения, поля и своих линий в настройках оформления.</li><li>Удерживайте R для голосовой рации; отпустите, чтобы закончить передачу.</li><li>Пишите сопернику в чате или запишите голосовое сообщение. После записи нажмите «Отправить».</li><li>Кнопка RADIO открывает музыку; используйте кнопки переключения и регуляторы.</li><li>В меню комнаты можно создать комнату, войти по коду и скопировать приглашение.</li><li>Правила игры доступны по кнопке с изображением документа.</li></ol><p style="color:#d9bd83">Подсказки можно открыть в любой момент кнопкой ?.</p>';const shade=document.createElement("div");shade.hidden=true;Object.assign(shade.style,{position:"fixed",inset:"0",zIndex:"10049",background:"#000b"});const close=()=>{panel.hidden=true;shade.hidden=true};btn.addEventListener("click",()=>{panel.hidden=false;shade.hidden=false});panel.querySelector("#quickHelpClose").addEventListener("click",close);shade.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.body.append(shade,panel,btn)})();
-</script>
 </body></html>

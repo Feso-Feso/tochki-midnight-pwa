@@ -1628,6 +1628,7 @@ let connectBusy=false;
 const roomField=document.getElementById("room");
 const roomLabel=document.getElementById("roomCodeLabel");
 const roomPattern=/^[A-Z0-9]{4}$/;
+function savedPlayerLineColor(){try{const saved=JSON.parse(gameStore.getItem("dots_appearance")||"null"),color=saved?.line;return typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)?color:null}catch{return null}}
 async function joinRoom(target,creating,valid){
   if(creating){
     // Создание никогда не должно подключать создателя к занятому коду.
@@ -1635,6 +1636,7 @@ async function joinRoom(target,creating,valid){
       if(await existsRoom(target))continue;
       if(!valid())return;
       const state=fresh();
+      const preferredLine=savedPlayerLineColor();if(preferredLine)state.lineColors[1]=preferredLine;
       const {data,error}=await db.from("game_rooms").insert({code:target,state}).select().single();
       if(error?.code==="23505")continue;
       if(error)throw error;
@@ -1653,6 +1655,7 @@ async function joinRoom(target,creating,valid){
     const next=cloneRoom(s);
     next["p"+n]=playerId;
     (next.names=next.names??{})[n]=name;
+    const preferredLine=savedPlayerLineColor();if(preferredLine)(next.lineColors=next.lineColors??{1:"#48a8ff",2:"#ffd34f"})[n]=preferredLine;
     const saved=await conditionalWrite(target,s,next);
     if(saved)return {code:target,state:saved};
   }

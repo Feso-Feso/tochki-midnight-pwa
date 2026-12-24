@@ -1666,7 +1666,7 @@ voiceBtn.addEventListener("click",async()=>{
         voiceDraft=blob;voicePending=false;voiceBtn.disabled=false;voiceBtn.textContent="Отправить";voiceBtn.setAttribute("aria-label","Отправить голосовое сообщение");
         voiceHint.textContent="Запись готова. Нажмите «Отправить», чтобы передать её сопернику.";
       }catch(e){if(current())voiceNotice(e.message||"Не удалось обработать запись.")}
-      finally{if(current())voicePending=false}
+      finally{if(current()){voicePending=false;if(!voiceDraft&&!recording){voiceBtn.disabled=false;voiceBtn.textContent="●";voiceBtn.setAttribute("aria-label","Записать голосовое сообщение")}}}
     };
     device.start(250);recording=rec;
     setRadioDucked(true);

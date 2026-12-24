@@ -2121,7 +2121,7 @@ const playerLineColors=[["Синий","#48a8ff"],["Золотой","#ffd34f"],["
 function shadeLineColor(hex,amount){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const mix=v=>Math.max(0,Math.min(255,Math.round(amount<1?v*amount:v+(255-v)*(amount-1))));return "#"+[mix(r),mix(g),mix(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
 const linePaletteColors=playerLineColors.flatMap(([name,color])=>[[name+" · тёмный",shadeLineColor(color,.68)],[name,color],[name+" · светлый",shadeLineColor(color,1.32)]]);
 const bgSelect=document.getElementById("gameBgColor"),myLineSelect=document.getElementById("myLineColor"),appColor=document.getElementById("appColor");
-const appearancePreview=document.getElementById("appearancePreview");let appearancePreviewTimer=null;
+const appearancePreview=document.getElementById("appearancePreview");
 function showAppearancePreview(select){
  if(!appearancePreview||!select)return;
  const appValue=appColor.value,bgValue=bgSelect.value,lineValue=myLineSelect.value;
@@ -2135,13 +2135,12 @@ function showAppearancePreview(select){
  const left=mobile?Math.max(10,Math.min(window.innerWidth-appearancePreview.offsetWidth-10,rect.left)):Math.min(window.innerWidth-appearancePreview.offsetWidth-10,rect.right+12);
  const top=mobile?Math.min(window.innerHeight-appearancePreview.offsetHeight-10,rect.bottom+8):Math.max(10,Math.min(window.innerHeight-appearancePreview.offsetHeight-10,rect.top-8));
  appearancePreview.style.left=left+"px";appearancePreview.style.top=top+"px";
- appearancePreview.classList.add("show");clearTimeout(appearancePreviewTimer);
- appearancePreviewTimer=setTimeout(()=>appearancePreview.classList.remove("show"),2600);
+ appearancePreview.classList.add("show");
 }
 [appColor,bgSelect,myLineSelect].forEach(select=>{
  select.addEventListener("focus",()=>showAppearancePreview(select));
  select.addEventListener("change",()=>showAppearancePreview(select));
- select.addEventListener("blur",()=>{clearTimeout(appearancePreviewTimer);appearancePreviewTimer=setTimeout(()=>appearancePreview.classList.remove("show"),700)});
+ 
 });
 
 function fillColorSelect(el,initial,colors=appearanceColors){const original=document.createElement("option");original.value="original";original.textContent="Оригинал";el.append(original);colors.forEach(([name,color])=>{const o=document.createElement("option");o.value=color;o.textContent=name;el.append(o)});if(el===appColor){const imho=document.createElement("option");imho.value="imho";imho.textContent="Имхо · перелив тёмных оттенков";el.append(imho);const indigo=document.createElement("option");indigo.value="indigo";indigo.textContent="Индиго · перелив светлых оттенков";el.append(indigo)}el.value=initial}
@@ -2175,9 +2174,9 @@ document.getElementById("roomJump")?.addEventListener("click",()=>roomModal.clas
 document.getElementById("roomClose")?.addEventListener("click",()=>roomModal.classList.remove("open"));
 document.getElementById("rulesClose")?.addEventListener("click",()=>rulesModal.classList.remove("open"));
 [roomModal,rulesModal].forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-document.getElementById("titleAppearance")?.addEventListener("click",()=>{document.getElementById("appearanceModal").classList.add("open");document.getElementById("playerName")?.focus({preventScroll:true})});
-document.getElementById("appearanceClose")?.addEventListener("click",()=>document.getElementById("appearanceModal").classList.remove("open"));
-document.getElementById("appearanceModal")?.addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove("open")});
+document.getElementById("titleAppearance")?.addEventListener("click",()=>{document.getElementById("appearanceModal").classList.add("open");showAppearancePreview(appColor);document.getElementById("playerName")?.focus({preventScroll:true})});
+document.getElementById("appearanceClose")?.addEventListener("click",()=>{document.getElementById("appearanceModal").classList.remove("open");appearancePreview?.classList.remove("show")});
+document.getElementById("appearanceModal")?.addEventListener("click",e=>{if(e.target===e.currentTarget){e.currentTarget.classList.remove("open");appearancePreview?.classList.remove("show")}});
 // R работает как push-to-talk: только удержание кнопки, без запуска записи голосового сообщения.
 const heartModal=document.getElementById("heartModal");
 document.getElementById("heartOpen")?.addEventListener("click",()=>heartModal?.classList.add("open"));

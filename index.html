@@ -2386,13 +2386,33 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
  next.addEventListener("click",advance);
  card.querySelector(".tour-skip").addEventListener("click",()=>finish(true));
  help.addEventListener("click",()=>{index=0;active=true;show()});
- const TOUR_VERSION="dots_tour_v3_seen";
+ const TOUR_VERSION="dots_tour_v4_seen";
  let tourStarted=false;
- const begin=()=>{if(tourStarted)return;tourStarted=true;if(gameStore.getItem(TOUR_VERSION)!=="1"){index=0;active=true;show()}};
+ let welcomePoll=null;
+ let tourFallback=null;
+ const begin=()=>{
+  if(tourStarted)return;
+  tourStarted=true;
+  if(welcomePoll!==null)clearTimeout(welcomePoll);
+  if(tourFallback!==null)clearTimeout(tourFallback);
+  if(gameStore.getItem(TOUR_VERSION)!=="1"){
+   index=0;active=true;
+   try{show()}catch(error){active=false;console.error("Точки: не удалось открыть обучение",error)}
+  }
+ };
  document.addEventListener("dots:welcome-finished",begin,{once:true});
  if(window.__dotsWelcomeFinished){setTimeout(begin,0)}else{
-  const waitForWelcome=()=>{if(window.__dotsWelcomeFinished)begin();else setTimeout(waitForWelcome,250)};
+  const waitForWelcome=()=>{
+   if(window.__dotsWelcomeFinished){begin();return}
+   welcomePoll=setTimeout(waitForWelcome,250);
+  };
   waitForWelcome();
+  // Независимый страховочный запуск: обучение не должно зависеть только
+  // от события заставки или от того, успел ли обработчик подписаться.
+  tourFallback=setTimeout(()=>{
+   window.__dotsWelcomeFinished=true;
+   begin();
+  },10000);
  }
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)finish(true)});
 })();

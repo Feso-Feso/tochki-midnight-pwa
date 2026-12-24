@@ -1449,11 +1449,11 @@ async function startIntercom(){
   talkBtn.parentElement.classList.remove("tap-release");
   talkHeldAt=performance.now();talkHeld=true;syncTalkIndicator();
   if(!roomCode||!roomState||!seat||!connected||!roomState.p2){
-    voiceHint.textContent="Для рации нужны оба игрока в комнате.";return;
+    resetPress();voiceHint.textContent="Для рации нужны оба игрока в комнате.";return;
   }
-  if(recording||voicePending){voiceNotice("Сначала завершите запись голосового сообщения.");return}
-  if(!navigator.mediaDevices?.getUserMedia||window.isSecureContext===false){voiceNotice(micProblem());return}
-  if(!window.RTCPeerConnection){voiceNotice("Рация недоступна. "+browserAdvice);return}
+  if(recording||voicePending){resetPress();voiceNotice("Сначала завершите запись голосового сообщения.");return}
+  if(!navigator.mediaDevices?.getUserMedia||window.isSecureContext===false){resetPress();voiceNotice(micProblem());return}
+  if(!window.RTCPeerConnection){resetPress();voiceNotice("Рация недоступна. "+browserAdvice);return}
   clearTimeout(releaseMicTimer);
   if(rtcLocalStream?.getAudioTracks()[0]?.muted)releaseIdleMic();
   const id=++pressId,session=roomSession;

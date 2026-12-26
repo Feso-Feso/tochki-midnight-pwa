@@ -2565,9 +2565,15 @@ function translatePage(){
   if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
   const original=originalTextNodes.get(node),trim=original.trim();
   if(!trim)continue;
-  const translated=dict[trim]??(currentLanguage==="en"?phrases[trim]:undefined)??trim;
+  let translated=dict[trim]??(currentLanguage==="en"?phrases[trim]:undefined)??trim;
+  if(currentLanguage!=="ru"){
+   const scoreLabel=trim.match(/^(Игрок [12]:)(.*)$/);
+   if(scoreLabel){const labels={en:["Player 1:","Player 2:"],de:["Spieler 1:","Spieler 2:"],fr:["Joueur 1 :","Joueur 2 :"],es:["Jugador 1:","Jugador 2:"],it:["Giocatore 1:","Giocatore 2:"],ko:["플레이어 1:","플레이어 2:"],ja:["プレイヤー1:","プレイヤー2:"],zh:["玩家 1：","玩家 2："]};translated=(labels[currentLanguage]||labels.en)[Number(scoreLabel[1][7])-1]+scoreLabel[2]}
+   else if(trim.startsWith("Вы: "))translated=({en:"You: ",de:"Du: ",fr:"Vous : ",es:"Tú: ",it:"Tu: ",ko:"나: ",ja:"あなた: ",zh:"你："}[currentLanguage]||"You: ")+trim.slice(4);
+  }
   const lead=original.match(/^\s*/)?.[0]||"",trail=original.match(/\s*$/)?.[0]||"";
-  node.nodeValue=lead+translated+trail;
+  const nextText=lead+translated+trail;
+  if(node.nodeValue!==nextText)node.nodeValue=nextText;
  }
  document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
   for(const attr of ["placeholder","title","aria-label"]){

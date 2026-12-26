@@ -601,8 +601,22 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
 #radioModal .windshield,#radioModal .dash{filter:none!important;backdrop-filter:none!important}
 @media(max-width:520px){#gentleTourCard{width:calc(100vw - 24px);padding:17px 15px}footer{padding:0!important}}
 
+
+/* Planet language selector, solo mode and non-obstructive appearance preview */
+.planet-language-wrap{position:absolute;left:4px;top:7px;z-index:80}
+#planetLanguage{width:38px;height:38px;min-height:38px;padding:7px;border-radius:50%;border:1px solid #d6bd8b88;background:radial-gradient(circle at 35% 25%,#3b3d3d,#111416 72%);box-shadow:0 0 14px #d9b66a33,inset 0 1px #fff3}
+#planetLanguage svg{width:100%;height:100%;fill:none;stroke:#e6c98f;stroke-width:1.35;stroke-linecap:round}
+#languageMenu{position:absolute;left:0;top:44px;display:grid;grid-template-columns:repeat(3,42px);gap:5px;padding:8px;border:1px solid #d6bd8b66;border-radius:13px;background:#090b0df2;box-shadow:0 12px 32px #000d;backdrop-filter:blur(12px)}
+#languageMenu[hidden]{display:none}
+#languageMenu button{width:42px;height:38px;min-height:38px;padding:2px;font-size:23px;border-radius:8px;background:#171a1c;border-color:#ffffff20}
+.site-header .carbon-title{margin-left:48px}
+#soloStart,#soloExit{width:100%;margin:7px 0;background:linear-gradient(180deg,#65502d,#282014);border-color:#d6b36a88;color:#ffe7b2;letter-spacing:.08em}
+#appearancePreview{position:static!important;display:none;width:min(100%,280px)!important;margin:12px auto 4px!important;opacity:0!important;transform:none!important;pointer-events:none!important}
+#appearancePreview.show{display:block!important;opacity:.9!important;transform:none!important}
+@media(max-width:600px){.planet-language-wrap{left:0;top:5px}.site-header .carbon-title{margin-left:43px}#languageMenu{grid-template-columns:repeat(3,40px)}}
 </style>
 </head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><div class="welcome-orbit" aria-hidden="true"><i></i><i></i></div><span><i class="welcome-dot" aria-hidden="true"></i> Приветствую, Друг <i class="welcome-dot" aria-hidden="true"></i></span></div><header class="site-header">
+<div class="planet-language-wrap"><button id="planetLanguage" type="button" aria-label="Выбрать язык" title="Язык"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5"/><path d="M4.8 13.2c6.5 2.8 15.9 2.8 22.4 0M5.2 19c6.2-2.7 15.4-2.7 21.6 0M16 4.5c-3.5 3.4-5.2 7.2-5.2 11.5s1.7 8.1 5.2 11.5M16 4.5c3.5 3.4 5.2 7.2 5.2 11.5S19.5 24.1 16 27.5"/></svg></button><div id="languageMenu" hidden><button type="button" data-lang="ru" aria-label="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch">🇩🇪</button><button type="button" data-lang="fr" aria-label="Français">🇫🇷</button><button type="button" data-lang="es" aria-label="Español">🇪🇸</button><button type="button" data-lang="it" aria-label="Italiano">🇮🇹</button><button type="button" data-lang="ko" aria-label="한국어">🇰🇷</button><button type="button" data-lang="ja" aria-label="日本語">🇯🇵</button><button type="button" data-lang="zh" aria-label="中文">🇨🇳</button></div></div>
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>
 <nav class="header-nav" aria-label="Быстрые разделы">
 <button id="chatJump" class="nav-icon chat-launch" title="Чат" aria-label="Открыть чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></svg></button>
@@ -613,7 +627,7 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
 </nav></header><main>
 
 <section class="panel" id="gamePanel"><h2 class="game-heading">Игровое поле <button id="gameReady" class="game-ready" type="button" aria-pressed="false">ГОТОВ</button><span class="talk-pair"><span id="talkIndicator" class="talk-indicator" aria-hidden="true">!</span><button id="walkieTalkie" aria-pressed="false" aria-label="Рация. Удерживайте, чтобы говорить" class="walkie-talkie" type="button" title="Зажмите для передачи голоса">R</button></span></h2><div class="score"><span class="player"><i class="swatch p1"></i> Игрок 1: <b id="s1">0</b></span><span class="player"><i class="swatch p2"></i> Игрок 2: <b id="s2">0</b></span><span id="seat">Вы: —</span></div><div class="status" id="status">Если поле пустое, откройте файл в браузере Chrome через «Открыть с помощью». Для игры нужен JavaScript.</div><div id="chatToast" class="chat-toast" aria-live="polite"></div><div id="playerIntro" class="player-intro" aria-live="assertive"></div><div id="turnAlert" class="turn-alert" aria-hidden="true"></div><div id="winner" role="status" aria-live="polite"></div><div id="board"></div><div class="actions"><button class="secondary" id="reset">Новая партия</button><button id="copyBoard" title="Скопировать код комнаты">Скопировать код комнаты</button></div></section>
-<section class="panel" id="chatPanel"><h2>Чат комнаты</h2><div class="small">Чат для двух игроков этой комнаты.</div><div class="chatbox" id="chatMessages" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="400" autocomplete="off" aria-label="Сообщение сопернику" placeholder="Написать сопернику…"><button type="button" id="voiceRecord" class="voice-btn" title="Записать голосовое сообщение">●</button><button type="submit">Отправить</button></form><div class="small" id="voiceHint" role="status" aria-live="polite">Нажмите ●, чтобы начать запись. После остановки нажмите «Отправить».</div></section></main><div id="appearanceModal" class="feature-modal" aria-modal="true" role="dialog" aria-label="Оформление игры"><div class="feature-card"><button class="feature-close" id="appearanceClose" type="button">×</button><section class="panel" id="appearancePanel"><h2>Оформление игры</h2><label class="appearance-name">Ваше имя<input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Введите имя"></label><button id="findMatch" type="button" class="room-action appearance-match">НАЙТИ СОПЕРНИКА</button><div class="appearance-grid"><label>Цвет основного приложения<select id="appColor"></select></label><label>Цвет поля<select id="gameBgColor"></select></label><label>Цвет линий<select id="myLineColor"></select></label></div><div id="appearancePreview" aria-hidden="true"><div class="preview-caption">Предпросмотр оформления</div><div class="preview-screen"><div class="preview-top"></div><div class="preview-board"><i class="preview-dot" style="grid-area:2/2"></i><i class="preview-dot" style="grid-area:2/4"></i><i class="preview-dot" style="grid-area:4/2"></i><i class="preview-dot" style="grid-area:4/4"></i><i class="preview-dot" style="grid-area:3/3"></i></div><div class="preview-footer"><i></i><i></i><i></i></div></div></div><p class="small" id="appearanceHint">Изменения оформления применяются автоматически при выборе цвета.</p></section></div></div><footer>Made with ♡ under the midnight sky
+<section class="panel" id="chatPanel"><h2>Чат комнаты</h2><div class="small">Чат для двух игроков этой комнаты.</div><div class="chatbox" id="chatMessages" aria-live="polite"></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="400" autocomplete="off" aria-label="Сообщение сопернику" placeholder="Написать сопернику…"><button type="button" id="voiceRecord" class="voice-btn" title="Записать голосовое сообщение">●</button><button type="submit">Отправить</button></form><div class="small" id="voiceHint" role="status" aria-live="polite">Нажмите ●, чтобы начать запись. После остановки нажмите «Отправить».</div></section></main><div id="appearanceModal" class="feature-modal" aria-modal="true" role="dialog" aria-label="Оформление игры"><div class="feature-card"><button class="feature-close" id="appearanceClose" type="button">×</button><section class="panel" id="appearancePanel"><h2>Оформление игры</h2><label class="appearance-name">Ваше имя<input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Введите имя"></label><button id="findMatch" type="button" class="room-action appearance-match">НАЙТИ СОПЕРНИКА</button><button id="soloStart" type="button" class="room-action">ОДИНОЧНАЯ ИГРА</button><button id="soloExit" type="button" class="room-action" hidden>ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ</button><div class="appearance-grid"><label>Цвет основного приложения<select id="appColor"></select></label><label>Цвет поля<select id="gameBgColor"></select></label><label>Цвет линий<select id="myLineColor"></select></label></div><div id="appearancePreview" aria-hidden="true"><div class="preview-caption">Предпросмотр оформления</div><div class="preview-screen"><div class="preview-top"></div><div class="preview-board"><i class="preview-dot" style="grid-area:2/2"></i><i class="preview-dot" style="grid-area:2/4"></i><i class="preview-dot" style="grid-area:4/2"></i><i class="preview-dot" style="grid-area:4/4"></i><i class="preview-dot" style="grid-area:3/3"></i></div><div class="preview-footer"><i></i><i></i><i></i></div></div></div><p class="small" id="appearanceHint">Изменения оформления применяются автоматически при выборе цвета.</p></section></div></div><footer>Made with ♡ under the midnight sky
 <div class="footer-mark" aria-label="Инопланетянин 4B зарегистрированный знак">
 <svg class="footer-alien" viewBox="0 0 100 100" role="img" aria-label="Лицо инопланетянина">
 <path d="M50 4C24 4 7 24 8 51c1 24 24 44 42 45 18-1 41-21 42-45C93 24 76 4 50 4Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -913,6 +927,14 @@ async function refreshRoom(session=roomSession){
 }
 async function editState(change,onError){
   const target=roomCode,session=roomSession,owner=seat;
+  if(typeof soloModeEnabled!=="undefined"&&soloModeEnabled&&target==="SOLO"&&owner===1&&roomState){
+    const base=roomState,next=cloneRoom(base);
+    if(!change(next,owner))return false;
+    next.version=Math.max(Number(base.version||0)+1,Date.now());
+    acceptState(next);
+    if(playing(next)&&next.turn===2&&typeof queueSoloAi==="function")queueSoloAi();
+    return true;
+  }
   if(!target||!owner||!roomState)return false;
   try{
     for(let i=0;i<5;i++){
@@ -1213,6 +1235,7 @@ async function newGame(){
     const ok=await editState(s=>{
       if(roundKey(s)!==round)return false;
       const next=fresh(s);
+      if(typeof soloModeEnabled!=="undefined"&&soloModeEnabled){next.ready={1:true,2:true};next.started=true;next.startedAt=Date.now();next.turnAt=Date.now();}
       next.resetAt=Date.now();next.resetBy=playerId;
       for(const k of Object.keys(s))delete s[k];
       Object.assign(s,next);
@@ -1740,6 +1763,7 @@ async function joinRoom(target,creating,valid){
   throw new Error("join");
 }
 function leaveLocal(){
+  if(typeof soloModeEnabled!=="undefined")soloModeEnabled=false;
   roomSession++;
   if(channel){
     rtcClose();
@@ -2456,4 +2480,112 @@ if ('serviceWorker' in navigator) {
 </script>
 
 
+
+<script>
+/* Local single-player opponent and flag-only language menu. */
+let soloModeEnabled=false,soloAiTimer=null,soloAiPending=false;
+const soloStartButton=document.getElementById("soloStart"),soloExitButton=document.getElementById("soloExit");
+function chooseSoloAiLine(state){
+  const occupied=new Set(state.edges||[]),ranked=[];
+  for(const k of lines.keys()){
+    if(occupied.has(k))continue;
+    const [x,y,a,b]=lines.get(k),adj=y===b?[[x,y-1],[x,y]]:[[x-1,y],[x,y]];
+    let closes=0,danger=0;
+    for(const [cx,cy] of adj){
+      if(cx<0||cy<0||cx>=N-1||cy>=N-1||state.boxes[cx+"_"+cy])continue;
+      const sides=[lineKey(cx,cy,cx+1,cy),lineKey(cx,cy+1,cx+1,cy+1),lineKey(cx,cy,cx,cy+1),lineKey(cx+1,cy,cx+1,cy+1)];
+      const count=sides.filter(side=>occupied.has(side)).length;
+      if(count===3)closes++;
+      else if(count===2)danger++;
+    }
+    ranked.push({k,score:closes*100-danger*18+Math.random()*5});
+  }
+  ranked.sort((a,b)=>b.score-a.score);
+  return ranked[0]?.k||null;
+}
+function queueSoloAi(){
+  if(!soloModeEnabled||soloAiPending||!playing(roomState)||roomState.turn!==2)return;
+  soloAiPending=true;clearTimeout(soloAiTimer);
+  soloAiTimer=setTimeout(async()=>{
+    soloAiPending=false;
+    if(!soloModeEnabled||!playing(roomState)||roomState.turn!==2)return;
+    const k=chooseSoloAiLine(roomState);
+    if(k)await editState(s=>putLine(s,k,true),"Ход компьютера не выполнен.");
+  },520);
+}
+function startSoloGame(){
+  leaveLocal();soloModeEnabled=true;roomCode="SOLO";seat=1;
+  const state=fresh();
+  state.p2="computer";
+  state.names={1:localPlayerName||"Игрок",2:"Компьютер"};
+  state.ready={1:true,2:true};state.started=true;state.startedAt=Date.now();state.turnAt=Date.now();state.version=Date.now();
+  acceptState(state,true);connection(true,"Одиночная игра · вы играете против компьютера");
+  document.getElementById("chatPanel").hidden=true;
+  document.getElementById("copyBoard").hidden=true;
+  soloStartButton.hidden=true;soloExitButton.hidden=false;
+  document.getElementById("appearanceModal").classList.remove("open");
+  appearancePreview?.classList.remove("show");
+  say("Одиночная игра · ваш ход");
+}
+function exitSoloGame(){
+  clearTimeout(soloAiTimer);soloAiPending=false;leaveLocal();
+  document.getElementById("chatPanel").hidden=false;
+  document.getElementById("copyBoard").hidden=false;
+  soloStartButton.hidden=false;soloExitButton.hidden=true;
+  roomField.value="";roomLabel.textContent="КОД: —";draw();connection(false,"Одиночный режим завершён");
+}
+soloStartButton?.addEventListener("click",startSoloGame);
+soloExitButton?.addEventListener("click",exitSoloGame);
+
+/* Translation dictionaries: the menu itself displays flags only. */
+const languageNames={ru:"Русский",en:"English",de:"Deutsch",fr:"Français",es:"Español",it:"Italiano",ko:"한국어",ja:"日本語",zh:"中文"};
+const phrases={
+"ТОЧКИ":"Dots","MIDNIGHT COMPANY":"MIDNIGHT COMPANY","Игровое поле":"Game board","ГОТОВ":"READY","ГОТОВ ✓":"READY ✓","Игрок 1:":"Player 1:","Игрок 2:":"Player 2:","Вы: ":"You: ","Новая партия":"New game","Скопировать код комнаты":"Copy room code","Чат комнаты":"Room chat","Чат для двух игроков этой комнаты.":"Chat for the two players in this room.","Написать сопернику…":"Write to your opponent…","Отправить":"Send","НАЙТИ СОПЕРНИКА":"FIND OPPONENT","ОДИНОЧНАЯ ИГРА":"SINGLE PLAYER","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"EXIT SINGLE PLAYER","Оформление игры":"Game appearance","Ваше имя":"Your name","Введите имя":"Enter your name","Цвет основного приложения":"Main app color","Цвет поля":"Board color","Цвет линий":"Line color","Предпросмотр оформления":"Appearance preview","Изменения оформления применяются автоматически при выборе цвета.":"Appearance changes are applied automatically when a color is selected.","КОМНАТА":"ROOM","КОД КОМНАТЫ":"ROOM CODE","СОЗДАТЬ / ВОЙТИ":"CREATE / JOIN","Правила игры":"Game rules","ПРАВИЛА ИГРЫ":"GAME RULES","Победа!":"Victory!","Ничья":"Draw","Спасибо за игру, может реванш?":"Thanks for the game. Rematch?","Победы в серии:":"Series wins:","Новая серия":"New series","Компьютер":"Computer","Оригинал":"Original","Радио: получаем список файлов…":"Radio: loading tracks…","Нажмите ●, чтобы начать запись. После остановки нажмите «Отправить».":"Press ● to record. After stopping, press “Send”.",
+"Партия завершена":"Game over","Вы готовы · ждём соперника":"You are ready · waiting for opponent","Для старта оба игрока нажимают «Готов»":"Both players press “Ready” to start","Одиночная игра · ваш ход":"Single player · your turn","Одиночная игра · вы играете против компьютера":"Single player · you are playing against the computer",
+"ВВЕДИТЕ 4 СИМВОЛА КОДА КОМНАТЫ":"ENTER THE 4-CHARACTER ROOM CODE"
+};
+const translations={
+en:{"ТОЧКИ":"DOTS","Игровое поле":"Game board","ГОТОВ":"READY","Игрок 1:":"Player 1:","Игрок 2:":"Player 2:","Вы: ":"You: ","Новая партия":"New game","Скопировать код комнаты":"Copy room code","Чат комнаты":"Room chat","Отправить":"Send","НАЙТИ СОПЕРНИКА":"FIND OPPONENT","ОДИНОЧНАЯ ИГРА":"SINGLE PLAYER","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"EXIT SINGLE PLAYER","Оформление игры":"Game appearance","Ваше имя":"Your name","Введите имя":"Enter your name","Цвет основного приложения":"Main app color","Цвет поля":"Board color","Цвет линий":"Line color","КОМНАТА":"ROOM","СОЗДАТЬ / ВОЙТИ":"CREATE / JOIN","ПРАВИЛА ИГРЫ":"GAME RULES","Победа!":"Victory!","Ничья":"Draw","Компьютер":"Computer","Новая серия":"New series"},
+de:{"ТОЧКИ":"PUNKTE","Игровое поле":"Spielfeld","ГОТОВ":"BEREIT","Игрок 1:":"Spieler 1:","Игрок 2:":"Spieler 2:","Вы: ":"Du: ","Новая партия":"Neues Spiel","Скопировать код комнаты":"Raumcode kopieren","Чат комнаты":"Raumchat","Отправить":"Senden","НАЙТИ СОПЕРНИКА":"GEGNER SUCHEN","ОДИНОЧНАЯ ИГРА":"EINZELSPIEL","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"EINZELSPIEL VERLASSEN","Оформление игры":"Spielgestaltung","Ваше имя":"Dein Name","Введите имя":"Namen eingeben","Цвет основного приложения":"App-Farbe","Цвет поля":"Spielfeldfarbe","Цвет линий":"Linienfarbe","КОМНАТА":"RAUM","СОЗДАТЬ / ВОЙТИ":"ERSTELLEN / BEITRETEN","ПРАВИЛА ИГРЫ":"SPIELREGELN","Победа!":"Sieg!","Ничья":"Unentschieden","Компьютер":"Computer","Новая серия":"Neue Serie"},
+fr:{"ТОЧКИ":"POINTS","Игровое поле":"Plateau de jeu","ГОТОВ":"PRÊT","Игрок 1:":"Joueur 1 :","Игрок 2:":"Joueur 2 :","Вы: ":"Vous : ","Новая партия":"Nouvelle partie","Скопировать код комнаты":"Copier le code","Чат комнаты":"Chat de la salle","Отправить":"Envoyer","НАЙТИ СОПЕРНИКА":"TROUVER UN ADVERSAIRE","ОДИНОЧНАЯ ИГРА":"JEU SOLO","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"QUITTER LE SOLO","Оформление игры":"Apparence du jeu","Ваше имя":"Votre nom","Введите имя":"Entrez votre nom","Цвет основного приложения":"Couleur de l’application","Цвет поля":"Couleur du plateau","Цвет линий":"Couleur des lignes","КОМНАТА":"SALON","СОЗДАТЬ / ВОЙТИ":"CRÉER / REJOINDRE","ПРАВИЛА ИГРЫ":"RÈGLES DU JEU","Победа!":"Victoire !","Ничья":"Égalité","Компьютер":"Ordinateur","Новая серия":"Nouvelle série"},
+es:{"ТОЧКИ":"PUNTOS","Игровое поле":"Tablero de juego","ГОТОВ":"LISTO","Игрок 1:":"Jugador 1:","Игрок 2:":"Jugador 2:","Вы: ":"Tú: ","Новая партия":"Nueva partida","Скопировать код комнаты":"Copiar código","Чат комнаты":"Chat de sala","Отправить":"Enviar","НАЙТИ СОПЕРНИКА":"BUSCAR OPONENTE","ОДИНОЧНАЯ ИГРА":"UN JUGADOR","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"SALIR DEL MODO SOLO","Оформление игры":"Apariencia del juego","Ваше имя":"Tu nombre","Введите имя":"Escribe tu nombre","Цвет основного приложения":"Color de la aplicación","Цвет поля":"Color del tablero","Цвет линий":"Color de las líneas","КОМНАТА":"SALA","СОЗДАТЬ / ВОЙТИ":"CREAR / ENTRAR","ПРАВИЛА ИГРЫ":"REGLAS DEL JUEGO","Победа!":"¡Victoria!","Ничья":"Empate","Компьютер":"Ordenador","Новая серия":"Nueva serie"},
+it:{"ТОЧКИ":"PUNTI","Игровое поле":"Campo di gioco","ГОТОВ":"PRONTO","Игрок 1:":"Giocatore 1:","Игрок 2:":"Giocatore 2:","Вы: ":"Tu: ","Новая партия":"Nuova partita","Скопировать код комнаты":"Copia codice","Чат комнаты":"Chat della stanza","Отправить":"Invia","НАЙТИ СОПЕРНИКА":"TROVA AVVERSARIO","ОДИНОЧНАЯ ИГРА":"GIOCATORE SINGOLO","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"ESCI DAL SOLO","Оформление игры":"Aspetto del gioco","Ваше имя":"Il tuo nome","Введите имя":"Inserisci il nome","Цвет основного приложения":"Colore app","Цвет поля":"Colore del campo","Цвет линий":"Colore delle linee","КОМНАТА":"STANZA","СОЗДАТЬ / ВОЙТИ":"CREA / ENTRA","ПРАВИЛА ИГРЫ":"REGOLE DEL GIOCO","Победа!":"Vittoria!","Ничья":"Pareggio","Компьютер":"Computer","Новая серия":"Nuova serie"},
+ko:{"ТОЧКИ":"점","Игровое поле":"게임 보드","ГОТОВ":"준비","Игрок 1:":"플레이어 1:","Игрок 2:":"플레이어 2:","Вы: ":"나: ","Новая партия":"새 게임","Скопировать код комнаты":"방 코드 복사","Чат комнаты":"방 채팅","Отправить":"보내기","НАЙТИ СОПЕРНИКА":"상대 찾기","ОДИНОЧНАЯ ИГРА":"싱글 플레이","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"싱글 플레이 종료","Оформление игры":"게임 디자인","Ваше имя":"이름","Введите имя":"이름 입력","Цвет основного приложения":"앱 색상","Цвет поля":"보드 색상","Цвет линий":"선 색상","КОМНАТА":"방","СОЗДАТЬ / ВОЙТИ":"생성 / 입장","ПРАВИЛА ИГРЫ":"게임 규칙","Победа!":"승리!","Ничья":"무승부","Компьютер":"컴퓨터","Новая серия":"새 시리즈"},
+ja:{"ТОЧКИ":"ドット","Игровое поле":"ゲームボード","ГОТОВ":"準備完了","Игрок 1:":"プレイヤー1:","Игрок 2:":"プレイヤー2:","Вы: ":"あなた: ","Новая партия":"新しいゲーム","Скопировать код комнаты":"ルームコードをコピー","Чат комнаты":"ルームチャット","Отправить":"送信","НАЙТИ СОПЕРНИКА":"対戦相手を探す","ОДИНОЧНАЯ ИГРА":"ひとりで遊ぶ","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"ソロを終了","Оформление игры":"ゲームの外観","Ваше имя":"名前","Введите имя":"名前を入力","Цвет основного приложения":"アプリの色","Цвет поля":"ボードの色","Цвет линий":"線の色","КОМНАТА":"ルーム","СОЗДАТЬ / ВОЙТИ":"作成 / 入室","ПРАВИЛА ИГРЫ":"ゲームルール","Победа!":"勝利！","Ничья":"引き分け","Компьютер":"コンピューター","Новая серия":"新しいシリーズ"},
+zh:{"ТОЧКИ":"点点棋","Игровое поле":"游戏棋盘","ГОТОВ":"准备好了","Игрок 1:":"玩家 1：","Игрок 2:":"玩家 2：","Вы: ":"你：","Новая партия":"新游戏","Скопировать код комнаты":"复制房间代码","Чат комнаты":"房间聊天","Отправить":"发送","НАЙТИ СОПЕРНИКА":"寻找对手","ОДИНОЧНАЯ ИГРА":"单人游戏","ВЫЙТИ ИЗ ОДИНОЧНОЙ ИГРЫ":"退出单人游戏","Оформление игры":"游戏外观","Ваше имя":"你的名字","Введите имя":"输入名字","Цвет основного приложения":"应用主色","Цвет поля":"棋盘颜色","Цвет линий":"线条颜色","КОМНАТА":"房间","СОЗДАТЬ / ВОЙТИ":"创建 / 加入","ПРАВИЛА ИГРЫ":"游戏规则","Победа!":"胜利！","Ничья":"平局","Компьютер":"电脑","Новая серия":"新系列"}
+};
+const languageMenu=document.getElementById("languageMenu"),languageButton=document.getElementById("planetLanguage");
+let currentLanguage=gameStore.getItem("dots_language")||"ru";
+const originalTextNodes=new WeakMap(),originalAttributes=new WeakMap();
+function translatePage(){
+ const dict=translations[currentLanguage]||{};
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+  const original=originalTextNodes.get(node),trim=original.trim();
+  if(!trim)continue;
+  const translated=dict[trim]??(currentLanguage==="en"?phrases[trim]:undefined)??trim;
+  const lead=original.match(/^\s*/)?.[0]||"",trail=original.match(/\s*$/)?.[0]||"";
+  node.nodeValue=lead+translated+trail;
+ }
+ document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
+  for(const attr of ["placeholder","title","aria-label"]){
+   if(!el.hasAttribute(attr))continue;
+   let saved=originalAttributes.get(el);if(!saved){saved={};originalAttributes.set(el,saved)}
+   if(!(attr in saved))saved[attr]=el.getAttribute(attr);
+   const v=saved[attr];el.setAttribute(attr,dict[v]??(currentLanguage==="en"?phrases[v]:undefined)??v);
+  }
+ });
+ document.documentElement.lang=currentLanguage;
+}
+languageButton?.addEventListener("click",()=>{languageMenu.hidden=!languageMenu.hidden});
+languageMenu?.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>{
+ currentLanguage=btn.dataset.lang;gameStore.setItem("dots_language",currentLanguage);translatePage();languageMenu.hidden=true;
+}));
+document.addEventListener("click",e=>{if(!e.target.closest(".planet-language-wrap"))languageMenu.hidden=true});
+translatePage();
+const translationObserver=new MutationObserver(()=>{if(!translationObserver.busy){translationObserver.busy=true;translatePage();translationObserver.busy=false}});
+translationObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+</script>
 </body></html>

@@ -1,0 +1,17 @@
+{
+  "name": "tochki-midnight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper build for Tochki PWA",
+  "scripts": {
+    "build:web": "mkdir -p www && cp index.html manifest.webmanifest sw.js icon-bright.svg icon-192.png icon-512.png www/",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

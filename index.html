@@ -2585,10 +2585,25 @@ function chooseSoloAiLine(state){
       if(count===3)closes++;
       else if(count===2)danger++;
     }
-    ranked.push({k,score:closes*100-danger*18+Math.random()*5});
+    ranked.push({k,closes,danger,score:closes*100-danger*18+Math.random()*5});
   }
+  if(!ranked.length)return null;
   ranked.sort((a,b)=>b.score-a.score);
-  return ranked[0]?.k||null;
+  const roll=Math.random();
+  // Компьютер играет уверенно, но не идеально: иногда выбирает не лучший ход,
+  // а иногда оставляет игроку возможность забрать клетку.
+  if(roll<.12){
+    const givingChance=ranked.filter(m=>m.danger>0&&!m.closes);
+    if(givingChance.length)return givingChance[(Math.random()*givingChance.length)|0].k;
+  }
+  if(roll<.38){
+    const best=ranked[0].score;
+    const imperfect=ranked.filter((m,i)=>i>0&&m.score>=best-78);
+    if(imperfect.length)return imperfect[(Math.random()*imperfect.length)|0].k;
+    return ranked[Math.min(ranked.length-1,1+((Math.random()*Math.min(3,ranked.length-1))|0))].k;
+  }
+  const nearBest=ranked.filter(m=>m.score>=ranked[0].score-12);
+  return nearBest[(Math.random()*nearBest.length)|0].k;
 }
 function queueSoloAi(){
   if(!soloModeEnabled||soloAiPending||!playing(roomState)||roomState.turn!==2)return;

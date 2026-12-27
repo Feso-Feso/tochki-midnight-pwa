@@ -1070,30 +1070,28 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
 #radioModal .smoke-clouds i:nth-child(4){top:17%!important;left:8%!important;width:47%!important;height:29%!important;opacity:.56!important}
 #radioModal .smoke-clouds i:nth-child(5){top:4%!important;left:46%!important;width:48%!important;height:32%!important;opacity:.6!important}
 #radioModal .smoke-clouds i:nth-child(6){top:37%!important;left:53%!important;width:42%!important;height:25%!important;opacity:.5!important}
-/* The moon itself is a bright, shaded sphere; keep it above the clouds. */
+/* Soft luminous moon haze: bright and diffuse, without a spherical surface. */
 #radioModal .neon-moon{
   z-index:5!important;
   left:14%!important;right:auto!important;top:12%!important;
-  width:clamp(48px,7vw,78px)!important;
-  background:
-    radial-gradient(circle at 29% 24%,#ffffff 0%,#fff 13%,#edf6ff 28%,#c9e2ff 47%,#91b9e8 67%,#5279ad 84%,#263d63 100%)!important;
-  filter:none!important;
-  border:1px solid #ffffffdd!important;
-  box-shadow:
-    inset -8px -10px 15px #203c68aa,
-    inset 5px 5px 12px #ffffffcc,
-    0 0 10px 3px #fff,
-    0 0 25px 9px #e7f3ffdd,
-    0 0 55px 20px #c5e1ffbb,
-    0 0 100px 36px #a9d0ff88,
-    0 0 165px 55px #8bbaff55!important;
+  width:clamp(54px,8vw,88px)!important;
+  height:clamp(54px,8vw,88px)!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle,#fff 0%,#f8fbff 13%,#e8f3ff 29%,#d4e8ff 43%,#c4ddff66 62%,#b4d4ff22 76%,transparent 100%)!important;
+  box-shadow:0 0 18px 8px #f4f9ffdd,0 0 42px 22px #dcecffbb,0 0 88px 42px #b8d7ff88,0 0 145px 64px #9ec7ff44!important;
+  filter:blur(5px)!important;
+  opacity:.98!important;
 }
 #radioModal .neon-moon:after{
-  inset:-15px!important;
-  border:1px solid #e8f4ff99!important;
+  content:""!important;
+  inset:-22px!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle,#ffffff55 0%,#e5f1ff33 38%,#b9d8ff18 64%,transparent 78%)!important;
+  box-shadow:none!important;
+  filter:blur(12px)!important;
   opacity:1!important;
-  filter:none!important;
-  box-shadow:0 0 20px 9px #e4f2ff99,0 0 52px 24px #b7d8ff77,0 0 100px 42px #8dbaff44!important;
 }
 /* Window and shared balcony dimensions are doubled together. */
 #radioModal .panel-grid .lit-window{
@@ -1111,23 +1109,23 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
   top:-3px!important;height:3px!important;
   border-top:1px solid #65717d!important;
 }
-/* Fourfold stronger lamp glow, with a restrained long-ray star flare. */
+/* Reduce the street-lamp star flare and surrounding glow to one third. */
 #radioModal .street-lamp:after{
   left:-21px!important;top:-25px!important;
   width:52px!important;height:52px!important;
   border-radius:50%!important;
   background:
-    radial-gradient(circle,#fff 0 3%,#fff9db 7%,#ffe8a8aa 18%,#ffd36b33 38%,transparent 68%),
-    conic-gradient(from 0deg,transparent 0deg 7deg,#fff0bd88 8deg 9deg,transparent 11deg 43deg,
-      #fff0bd77 44deg 45deg,transparent 47deg 88deg,#fff0bd88 89deg 90deg,
-      transparent 92deg 133deg,#fff0bd77 134deg 135deg,transparent 137deg 178deg,
-      #fff0bd88 179deg 180deg,transparent 182deg 223deg,#fff0bd77 224deg 225deg,
-      transparent 227deg 268deg,#fff0bd88 269deg 270deg,transparent 272deg 313deg,
-      #fff0bd77 314deg 315deg,transparent 317deg 360deg)!important;
-  box-shadow:0 0 18px 7px #fff0bdcc,0 0 48px 20px #ffe2a0bb,
-    0 0 96px 34px #ffd17d88,0 0 150px 48px #f4b85f55!important;
-  filter:drop-shadow(0 0 12px #ffd36b)!important;
-  opacity:.98!important;
+    radial-gradient(circle,#fff 0 3%,#fff9db 7%,#ffe8a866 18%,#ffd36b11 38%,transparent 68%),
+    conic-gradient(from 0deg,transparent 0deg 7deg,#fff0bd44 8deg 9deg,transparent 11deg 43deg,
+      #fff0bd3d 44deg 45deg,transparent 47deg 88deg,#fff0bd44 89deg 90deg,
+      transparent 92deg 133deg,#fff0bd3d 134deg 135deg,transparent 137deg 178deg,
+      #fff0bd44 179deg 180deg,transparent 182deg 223deg,#fff0bd3d 224deg 225deg,
+      transparent 227deg 268deg,#fff0bd44 269deg 270deg,transparent 272deg 313deg,
+      #fff0bd3d 314deg 315deg,transparent 317deg 360deg)!important;
+  box-shadow:0 0 6px 2px #fff0bd66,0 0 16px 7px #ffe2a055,
+    0 0 32px 11px #ffd17d2d,0 0 50px 16px #f4b85f1c!important;
+  filter:drop-shadow(0 0 4px #ffd36b)!important;
+  opacity:.92!important;
 }
 </style>
 

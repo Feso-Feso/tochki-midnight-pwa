@@ -540,6 +540,30 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #appearancePreview .preview-footer{display:flex;justify-content:space-between;gap:5px}
 #appearancePreview .preview-footer i{display:block;width:28%;height:4px;border-radius:4px;background:var(--pv-app,#aebfa8);opacity:.42}
 @media(max-width:600px){#appearancePreview{width:166px}#appearancePreview .preview-screen{height:94px}}
+
+/* Warm motivational letters for both players. Lightweight CSS-only envelope animation. */
+#motivationOverlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:20px;background:rgba(3,4,6,.86);pointer-events:auto}
+#motivationOverlay .motivation-stage{width:min(100%,520px);min-height:260px;display:grid;place-items:center;position:relative}
+#motivationOverlay .motivation-envelope{position:relative;width:124px;height:86px;border:1px solid #f3d9a7;border-radius:8px;background:linear-gradient(145deg,#fff1d2,#c99b60 58%,#8d633e);box-shadow:0 0 12px #ffe4b2,0 0 34px #e9bd688c,0 0 70px #e7b96a55;cursor:pointer;animation:motivationApproach 2.1s cubic-bezier(.16,.72,.24,1) both,motivationHeartbeat 2.4s ease-in-out 2.1s infinite;transform-origin:center}
+#motivationOverlay .motivation-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#8e653f88 50%,transparent 51%),linear-gradient(220deg,transparent 49%,#8e653f77 50%,transparent 51%);border-radius:7px}
+#motivationOverlay .motivation-envelope:after{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(145deg,#fff3d8,#d9b17a);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 3px #6c492b88)}
+#motivationOverlay .motivation-seal{position:absolute;z-index:2;left:50%;top:52%;transform:translate(-50%,-50%);width:29px;height:29px;border-radius:50%;display:grid;place-items:center;color:#fff4d8;background:radial-gradient(circle at 35% 30%,#fff0c8,#b7834e 70%);box-shadow:0 0 10px #fff0c8,0 0 24px #eac17d;font-size:18px}
+#motivationOverlay .motivation-hint{margin:26px 0 0;text-align:center;color:#f1dfbf;font-size:.88rem;letter-spacing:.08em;text-shadow:0 0 12px #e9bd68;animation:motivationHint 2s ease-in-out infinite}
+#motivationOverlay .motivation-letter{display:none;width:min(100%,490px);max-height:min(78vh,680px);overflow:auto;padding:25px 22px 20px;border:1px solid #d9b77d88;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#4a3a2aee,#171514f5 62%,#0b0b0cf7);box-shadow:0 0 18px #f4d49b44,0 0 55px #d7a65a25,inset 0 1px #fff2d4aa;color:#f5ead6;animation:motivationUnfold .7s cubic-bezier(.2,.8,.2,1) both}
+#motivationOverlay.opened .motivation-envelope{display:none}
+#motivationOverlay.opened .motivation-hint{display:none}
+#motivationOverlay.opened .motivation-letter{display:block}
+#motivationOverlay .motivation-letter h2{margin:0 0 14px;text-align:center;color:#f7dca8;font-size:1.02rem;letter-spacing:.18em;text-shadow:0 0 12px #e5b96e88}
+#motivationOverlay .motivation-letter p{margin:0;color:#f2e7d5;font-size:clamp(.96rem,3.8vw,1.08rem);line-height:1.68;text-align:center;animation:motivationTextIn .8s ease both}
+#motivationOverlay .motivation-close{display:block;margin:22px auto 0;min-height:40px;padding:8px 20px;border:1px solid #d9b77d99;border-radius:22px;background:linear-gradient(180deg,#65513a,#30271e);color:#fff0d3;box-shadow:0 0 16px #e8bd6844}
+@keyframes motivationApproach{0%{opacity:0;transform:translateY(38px) scale(.18);filter:brightness(.45)}65%{opacity:1;transform:translateY(-3px) scale(1.06);filter:brightness(1.25)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}
+@keyframes motivationHeartbeat{0%,100%{transform:scale(1);box-shadow:0 0 12px #ffe4b2,0 0 34px #e9bd688c,0 0 70px #e7b96a55}13%{transform:scale(1.07);box-shadow:0 0 18px #fff0d1,0 0 46px #f3d39b,0 0 84px #e7b96a88}25%{transform:scale(1)}40%{transform:scale(1.045)}55%{transform:scale(1)}}
+@keyframes motivationHint{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes motivationUnfold{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes motivationTextIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#motivationOverlay{padding:14px}#motivationOverlay .motivation-letter{padding:22px 17px 18px}#motivationOverlay .motivation-stage{min-height:230px}}
+@media(prefers-reduced-motion:reduce){#motivationOverlay .motivation-envelope,#motivationOverlay .motivation-hint,#motivationOverlay .motivation-letter,#motivationOverlay .motivation-letter p{animation:none!important}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#101113">
@@ -972,32 +996,107 @@ function showPlayerIntro(){const el=document.getElementById("playerIntro");if(!e
 function audioCtx(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;audioCtx.ctx=audioCtx.ctx||new C();if(audioCtx.ctx.state==="suspended"){const resumed=audioCtx.ctx.resume();if(resumed&&typeof resumed.catch==="function")resumed.catch(()=>{})}return audioCtx.ctx}
 function playPurr(){const c=audioCtx();if(!c)return;const t=c.currentTime;const osc=c.createOscillator(),gain=c.createGain(),lfo=c.createOscillator(),mod=c.createGain();osc.type="sawtooth";osc.frequency.value=43;lfo.frequency.value=23;mod.gain.value=7;lfo.connect(mod);mod.connect(osc.frequency);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.055,t+.12);gain.gain.setValueAtTime(.045,t+1.05);gain.gain.exponentialRampToValueAtTime(.0001,t+1.65);osc.connect(gain);gain.connect(c.destination);osc.start(t);lfo.start(t);osc.stop(t+1.7);lfo.stop(t+1.7)}
 let finalAudio=null;
-function playFinalTrack(src,duration){
+function playFinalTrackSequence(src,duration,count=1){
   if(finalAudio){finalAudio.pause();finalAudio.currentTime=0;finalAudio=null}
-  stopRadioForFinalSound(duration+1800);
-  const audio=new Audio(src);
-  finalAudio=audio;
-  audio.preload="auto";
-  audio.volume=1;
-  const finish=()=>{
-    if(finalAudio!==audio)return;
-    finalAudio=null;
-    finishFinalSound();
+  stopRadioForFinalSound(duration*count+1800);
+  let remaining=count;
+  const playNext=()=>{
+    const audio=new Audio(src);
+    finalAudio=audio;
+    audio.preload="auto";
+    audio.volume=1;
+    let handled=false;
+    const finish=()=>{
+      if(handled||finalAudio!==audio)return;
+      handled=true;
+      if(remaining>1){remaining--;playNext();return}
+      finalAudio=null;
+      finishFinalSound();
+    };
+    audio.addEventListener("ended",finish,{once:true});
+    audio.addEventListener("error",finish,{once:true});
+    const started=audio.play();
+    if(started&&typeof started.catch==="function")started.catch(finish);
   };
-  audio.addEventListener("ended",finish,{once:true});
-  audio.addEventListener("error",finish,{once:true});
-  const started=audio.play();
-  if(started&&typeof started.catch==="function")started.catch(finish);
+  playNext();
 }
+function playFinalTrack(src,duration){playFinalTrackSequence(src,duration,1)}
 function playFanfare(){playFinalTrack("/Victory.mp3",32000)}
-function playLoserTone(){playFinalTrack("/Defeat.mp3",22000)}
+function playLoserTone(){playFinalTrackSequence("/Defeat.mp3",22000,2)}
 document.addEventListener("pointerdown",()=>{const c=audioCtx();if(c&&c.state==="suspended")c.resume().catch(()=>{})},{capture:true});document.addEventListener("keydown",()=>{const c=audioCtx();if(c&&c.state==="suspended")c.resume().catch(()=>{})},{capture:true});
 function playBell(){const c=audioCtx();if(!c)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.48);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5)}
+const motivationLetters={
+  loser:[
+    "Не каждое завершение означает поражение. Иногда это начало чего-то большего.",
+    "Сегодня ты сделал ещё один шаг, узнал что-то новое и стал чуточку сильнее, чем был вчера.",
+    "Не бойся ошибаться и не сомневайся в себе. Каждая попытка оставляет после себя опыт, а опыт однажды становится твоим преимуществом.",
+    "Подними голову. Впереди ещё много партий, новых возможностей и красивых побед.",
+    "Твоя история на этом не заканчивается. Она только продолжается.",
+    "Сегодня удача улыбнулась не тебе. Но это лишь мгновение, а не итог твоего пути.",
+    "Каждое испытание оставляет в нас что-то ценное. Каждая ошибка учит видеть дальше. Каждое поражение закаляет характер и готовит к новой высоте.",
+    "Не измеряй себя одной игрой. Твоя сила — в том, что ты продолжаешь идти вперёд.",
+    "И пусть следующая встреча станет ещё одной возможностью удивить самого себя.",
+    "Даже самый яркий свет иногда становится тише. Но это не значит, что он погас.",
+    "Так и твоя сила: она не исчезает после неудачи. Она становится глубже, мудрее и увереннее.",
+    "Сегодня ты приобрёл опыт. Завтра он поможет тебе увидеть то, чего раньше не замечал.",
+    "Не останавливайся на одном мгновении. Самые интересные победы иногда приходят после самых непростых испытаний.",
+    "Сохрани свой свет. Он тебе ещё понадобится."
+  ],
+  winner:[
+    "Сегодня ты доказал себе, что способен на большее. Эта победа — не просто результат игры, а напоминание о твоей силе, внимании и умении идти к цели.",
+    "Пусть каждый новый успех открывает перед тобой ещё одну дверь. Не ограничивай свои возможности тем, что уже умеешь. Самые интересные вершины находятся там, куда ты ещё не решался подняться.",
+    "Побеждать приятно. Но ещё ценнее — сохранять любопытство, смелость и желание открывать новое. Пусть твоя энергия помогает тебе не только в игре, но и во всём, за что ты берёшься.",
+    "Мир полон возможностей. Выбирай свою следующую вершину и смело иди к ней. Твоя история успеха продолжается.",
+    "Победа — это красивое мгновение. Но настоящая ценность в том, кем ты становишься на пути к ней. Продолжай открывать в себе новые возможности. Впереди ещё много удивительного.",
+    "Сегодня ты поднялся на одну ступень выше. Не останавливайся на достигнутом. Пусть любознательность ведёт тебя дальше, а смелость помогает открывать неизведанное.",
+    "Каждая победа начинается с решения попробовать. Сохраняй эту решимость не только в игре, но и в жизни. Возможно, твой следующий большой успех уже совсем близко.",
+    "Пусть сегодняшний успех станет не вершиной, а отправной точкой. В тебе гораздо больше возможностей, чем ты успел открыть. Время их показать.",
+    "Сильный человек умеет не только побеждать, но и ставить перед собой новые цели. Не теряй огонь внутри. Самые интересные достижения ещё впереди.",
+    "Пусть удача встречает тебя чаще, а собственная смелость помогает там, где одной удачи недостаточно. Иди навстречу тому, что однажды казалось невозможным.",
+    "Сегодня ты оставил красивый след в этой игре. А завтра можешь создать нечто прекрасное за её пределами. Не переставай удивлять самого себя.",
+    "Не измеряй свои возможности сегодняшним результатом. Он лишь одна из многих страниц твоей истории. Пиши её смело, с интересом и вдохновением.",
+    "Пусть твои победы будут не поводом остановиться, а источником нового вдохновения. Впереди целый мир, полный дорог, открытий и возможностей.",
+    "Сохраняй свой свет, верь в свои идеи и не бойся больших замыслов. Иногда одно смелое решение меняет гораздо больше, чем кажется."
+  ]
+};
+function nextMotivationLetter(role,signature){
+  const key="dots_motivation_"+role+"_v1";
+  let state={next:0,seen:{}};
+  try{state=JSON.parse(gameStore.getItem(key)||"null")||state}catch{}
+  if(!state.seen||typeof state.seen!=="object")state.seen={};
+  let index=state.seen[signature];
+  if(!Number.isInteger(index)){
+    index=Number.isInteger(state.next)?state.next:0;
+    state.seen[signature]=index;
+    state.next=(index+1)%motivationLetters[role].length;
+    const keys=Object.keys(state.seen);
+    if(keys.length>100)for(const old of keys.slice(0,keys.length-100))delete state.seen[old];
+    gameStore.setItem(key,JSON.stringify(state));
+  }
+  return motivationLetters[role][index%motivationLetters[role].length];
+}
+function showMotivationLetter(role,signature){
+  const old=document.getElementById("motivationOverlay");
+  if(old)old.remove();
+  const overlay=document.createElement("div");
+  overlay.id="motivationOverlay";
+  overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-modal","true");
+  overlay.setAttribute("aria-label",role==="winner"?"Письмо победителю":"Письмо после игры");
+  overlay.innerHTML='<div class="motivation-stage"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal">♡</span></button><div class="motivation-hint">Для тебя есть несколько слов</div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ ТЕБЕ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
+  overlay.querySelector(".motivation-letter p").textContent=nextMotivationLetter(role,signature);
+  overlay.querySelector(".motivation-envelope").addEventListener("click",()=>overlay.classList.add("opened"));
+  const close=()=>overlay.remove();
+  overlay.querySelector(".motivation-close").addEventListener("click",close);
+  overlay.addEventListener("click",event=>{if(event.target===overlay)close()});
+  document.addEventListener("keydown",function esc(event){if(event.key==="Escape"&&document.getElementById("motivationOverlay")===overlay){close();document.removeEventListener("keydown",esc)}});
+  document.body.append(overlay);
+}
 let fireworksFrame=0;
-function celebrate(winner){
+function celebrate(winner,signature){
+  if(!winner)return;
   const isWinner=!!winner&&(!seat||seat===winner);
-  if(isWinner)playFanfare();else playLoserTone();
-  if(!isWinner)return;
+  if(isWinner){playFanfare();showMotivationLetter("winner",signature)}else{playLoserTone();showMotivationLetter("loser",signature);return;}
   const canvas=document.getElementById("fireworks");
   const ctx=canvas?.getContext("2d",{alpha:true,desynchronized:true});
   if(!ctx)return;
@@ -1215,7 +1314,7 @@ function paint(){
     label("series-score","Победы в серии: "+displayName(1)+" — "+series.wins[0]+" · "+displayName(2)+" — "+series.wins[1]);
     if(!seriesResetButton){seriesResetButton=document.createElement("button");seriesResetButton.type="button";seriesResetButton.className="series-reset";seriesResetButton.textContent="Новая серия";seriesResetButton.onclick=()=>{if(confirm("Сбросить счёт побед в серии на этом устройстве?")){try{gameStore.removeItem("dots_series_"+roomCode)}catch{}paint()}}}w.append(seriesResetButton)
     const signatureKey=signature;
-    if(signatureKey!==lastCelebration){lastCelebration=signatureKey;celebrate(winner)}
+    if(signatureKey!==lastCelebration){lastCelebration=signatureKey;celebrate(winner,signatureKey)}
   }
   showStatus();
 }

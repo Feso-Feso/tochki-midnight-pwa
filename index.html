@@ -1150,7 +1150,7 @@ function showMotivationLetter(role,signature){
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-label",role==="winner"?"Письмо победителю":"Письмо после игры");
-  overlay.innerHTML='<div class="motivation-stage"><div class="motivation-arrival"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal" aria-hidden="true"></span></button></div><div class="motivation-hint">Несколько слов</div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
+  overlay.innerHTML='<div class="motivation-stage"><div class="motivation-arrival"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal" aria-hidden="true"></span></button></div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
   document.body.append(overlay);
   const letterText=overlay.querySelector(".motivation-letter p");
   try{letterText.textContent=nextMotivationLetter(role,signature)}catch{letterText.textContent="Каждая игра — новый опыт. Сохраняй свой свет и смело двигайся дальше."}
@@ -1179,7 +1179,7 @@ function celebrate(winner,signature){
   const scale=Math.min(1,(devicePixelRatio||1),Math.sqrt(pixelCap/(w*h)));
   canvas.width=Math.max(1,Math.round(w*scale));
   canvas.height=Math.max(1,Math.round(h*scale));
-  canvas.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none;background:transparent;opacity:1;mix-blend-mode:screen;z-index:10030";
+  canvas.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none;background:transparent;opacity:1;mix-blend-mode:screen;z-index:10019";
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.globalCompositeOperation="source-over";
   canvas.classList.add("active");
@@ -1204,8 +1204,8 @@ function celebrate(winner,signature){
   const burstLimit=222,interval=220;
   let burst=0,last=0,started=0;
   function addBurst(){
-    const x=w*(.12+Math.random()*.76);
-    const y=h*(.12+Math.random()*.72);
+    const x=w*(.05+Math.random()*.90);
+    const y=h*(.05+Math.random()*.90);
     const sizeClass=[.9,1.08,1.28,1.48][(Math.random()*4)|0];
     const hueRoll=Math.random();
     const hueIndex=hueRoll<.38?0:hueRoll<.62?1:hueRoll<.80?2:hueRoll<.91?3:hueRoll<.97?4:5+((Math.random()*3)|0);
@@ -1253,9 +1253,6 @@ function celebrate(winner,signature){
       const fade=Math.min(1,p.life/10);
       const pulse=.82+.18*Math.sin((1-p.life/58)*Math.PI*8+p.twinkle*6);
       const size=p.size*(.88+.12*fade)*pulse;
-      const stage=document.querySelector("#motivationOverlay .motivation-stage");
-      const rect=stage?.getBoundingClientRect();
-      if(rect&&p.x>rect.left-34&&p.x<rect.right+34&&p.y>rect.top-34&&p.y<rect.bottom+34)continue;
       ctx.globalAlpha=fade*.92;
       ctx.strokeStyle="hsla("+p.hue+",88%,72%,"+(fade*.48)+")";
       ctx.lineWidth=Math.max(1,size*.22);

@@ -1131,7 +1131,7 @@ function celebrate(winner,signature){
     grad.addColorStop(.78,"hsla("+hue+",100%,62%,.8)");
     grad.addColorStop(.94,"hsla("+hue+",100%,58%,.28)");
     grad.addColorStop(1,"hsla("+hue+",100%,50%,0)");
-    g.fillStyle=grad;g.fillRect(0,0,96,96);
+    g.fillStyle=grad;g.globalCompositeOperation="lighter";for(let glow=0;glow<5;glow++)g.fillRect(0,0,96,96);g.globalCompositeOperation="source-over";
     return sprite;
   });
   const max=mobile?72:120,particles=[];

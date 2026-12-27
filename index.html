@@ -2939,7 +2939,7 @@ async function requestRadioPlay(automatic){
     if(automatic){if(radioFadeInFrame)cancelAnimationFrame(radioFadeInFrame);radio.volume=0}
     await radio.play();
     if(id!==radioStartId||radio.paused)return;
-    if(automatic)fadeRadioIn();
+    if(automatic)fadeRadioIn();else syncRadioVolume();
     radio.dataset.autoStarted="playing";disarmRadioUnlock();
     document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];
     radioStatus.textContent="♫ Радио играет"+(shuffleOn?" · перемешивание включено":"");

@@ -1036,6 +1036,101 @@ body{padding:0 18px 0!important;margin:0!important;min-height:0!important;height
 }
 </style>
 
+
+<style>
+/* Radio scene: luminous dimensional moon, natural haze and stronger street lights. */
+/* A broad atmospheric halo sits behind the cloud layer. */
+#radioModal .windshield:before{
+  z-index:1!important;
+  background:
+    radial-gradient(ellipse 42% 52% at 17% 17%,#dceaff55 0%,#b7d6ff36 24%,#8fb9f02a 42%,transparent 72%),
+    radial-gradient(ellipse at 50% 82%,#25344855,transparent 58%),
+    linear-gradient(180deg,#07101c 0%,#111d2b 56%,#25303b 100%)!important;
+}
+/* Clouds are layered smoky veils, not hard-edged blobs or animated blur filters. */
+#radioModal .smoke-clouds{
+  z-index:4!important;
+  inset:0 0 30%!important;
+  opacity:1!important;
+  overflow:hidden!important;
+}
+#radioModal .smoke-clouds i{
+  animation:none!important;
+  filter:none!important;
+  border-radius:50%!important;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse at 30% 48%,#c2cbd488 0%,#aeb9c77a 13%,#8e9aab66 29%,#74819448 46%,#59677a28 61%,transparent 78%),
+    radial-gradient(ellipse at 68% 42%,#9daabd55 0%,#7f8da044 28%,#64718428 52%,transparent 74%),
+    radial-gradient(ellipse at 48% 72%,#aab5c333 0%,#7d899a22 40%,transparent 72%)!important;
+}
+#radioModal .smoke-clouds i:nth-child(1){top:5%!important;left:-8%!important;width:57%!important;height:38%!important;opacity:.72!important}
+#radioModal .smoke-clouds i:nth-child(2){top:25%!important;left:30%!important;width:55%!important;height:33%!important;opacity:.66!important}
+#radioModal .smoke-clouds i:nth-child(3){top:1%!important;left:67%!important;width:42%!important;height:31%!important;opacity:.62!important}
+#radioModal .smoke-clouds i:nth-child(4){top:17%!important;left:8%!important;width:47%!important;height:29%!important;opacity:.56!important}
+#radioModal .smoke-clouds i:nth-child(5){top:4%!important;left:46%!important;width:48%!important;height:32%!important;opacity:.6!important}
+#radioModal .smoke-clouds i:nth-child(6){top:37%!important;left:53%!important;width:42%!important;height:25%!important;opacity:.5!important}
+/* The moon itself is a bright, shaded sphere; keep it above the clouds. */
+#radioModal .neon-moon{
+  z-index:5!important;
+  left:14%!important;right:auto!important;top:12%!important;
+  width:clamp(48px,7vw,78px)!important;
+  background:
+    radial-gradient(circle at 29% 24%,#ffffff 0%,#fff 13%,#edf6ff 28%,#c9e2ff 47%,#91b9e8 67%,#5279ad 84%,#263d63 100%)!important;
+  filter:none!important;
+  border:1px solid #ffffffdd!important;
+  box-shadow:
+    inset -8px -10px 15px #203c68aa,
+    inset 5px 5px 12px #ffffffcc,
+    0 0 10px 3px #fff,
+    0 0 25px 9px #e7f3ffdd,
+    0 0 55px 20px #c5e1ffbb,
+    0 0 100px 36px #a9d0ff88,
+    0 0 165px 55px #8bbaff55!important;
+}
+#radioModal .neon-moon:after{
+  inset:-15px!important;
+  border:1px solid #e8f4ff99!important;
+  opacity:1!important;
+  filter:none!important;
+  box-shadow:0 0 20px 9px #e4f2ff99,0 0 52px 24px #b7d8ff77,0 0 100px 42px #8dbaff44!important;
+}
+/* Window and shared balcony dimensions are doubled together. */
+#radioModal .panel-grid .lit-window{
+  width:clamp(8px,1.4vw,16px)!important;
+  height:clamp(12px,2.16vw,26px)!important;
+}
+#radioModal .panel-grid .balcony-group{
+  height:20px!important;
+  background:linear-gradient(180deg,#303943 0%,#171e27 42%,#090e14 100%)!important;
+  border:1px solid #252e38!important;
+  border-top:1px solid #48525d!important;
+  box-shadow:0 2px 3px #000e,inset 0 1px 1px #68758233!important;
+}
+#radioModal .panel-grid .balcony-group:before{
+  top:-3px!important;height:3px!important;
+  border-top:1px solid #65717d!important;
+}
+/* Fourfold stronger lamp glow, with a restrained long-ray star flare. */
+#radioModal .street-lamp:after{
+  left:-21px!important;top:-25px!important;
+  width:52px!important;height:52px!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(circle,#fff 0 3%,#fff9db 7%,#ffe8a8aa 18%,#ffd36b33 38%,transparent 68%),
+    conic-gradient(from 0deg,transparent 0deg 7deg,#fff0bd88 8deg 9deg,transparent 11deg 43deg,
+      #fff0bd77 44deg 45deg,transparent 47deg 88deg,#fff0bd88 89deg 90deg,
+      transparent 92deg 133deg,#fff0bd77 134deg 135deg,transparent 137deg 178deg,
+      #fff0bd88 179deg 180deg,transparent 182deg 223deg,#fff0bd77 224deg 225deg,
+      transparent 227deg 268deg,#fff0bd88 269deg 270deg,transparent 272deg 313deg,
+      #fff0bd77 314deg 315deg,transparent 317deg 360deg)!important;
+  box-shadow:0 0 18px 7px #fff0bdcc,0 0 48px 20px #ffe2a0bb,
+    0 0 96px 34px #ffd17d88,0 0 150px 48px #f4b85f55!important;
+  filter:drop-shadow(0 0 12px #ffd36b)!important;
+  opacity:.98!important;
+}
+</style>
+
 </head><body><div id="welcomeOverlay" role="button" tabindex="0" aria-label="Приветствие. Нажмите, чтобы продолжить"><div class="welcome-orbit" aria-hidden="true"><i></i><i></i></div><span><i class="welcome-dot" aria-hidden="true"></i> Приветствую, Друг <i class="welcome-dot" aria-hidden="true"></i></span></div><header class="site-header">
 <div class="planet-language-wrap"><button id="planetLanguage" type="button" aria-label="Выбрать язык" title="Язык"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5"/><path d="M4.8 13.2c6.5 2.8 15.9 2.8 22.4 0M5.2 19c6.2-2.7 15.4-2.7 21.6 0M16 4.5c-3.5 3.4-5.2 7.2-5.2 11.5s1.7 8.1 5.2 11.5M16 4.5c3.5 3.4 5.2 7.2 5.2 11.5S19.5 24.1 16 27.5"/></svg></button><div id="languageMenu" hidden><button type="button" data-lang="ru" aria-label="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch">🇩🇪</button><button type="button" data-lang="fr" aria-label="Français">🇫🇷</button><button type="button" data-lang="es" aria-label="Español">🇪🇸</button><button type="button" data-lang="it" aria-label="Italiano">🇮🇹</button><button type="button" data-lang="ko" aria-label="한국어">🇰🇷</button><button type="button" data-lang="ja" aria-label="日本語">🇯🇵</button><button type="button" data-lang="zh" aria-label="中文">🇨🇳</button></div></div>
 <div class="carbon-title"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="brand-copy"><h1><button id="titleAppearance" class="title-home" type="button">ТОЧКИ <span class="heart">♡</span></button></h1><div class="identity-tools"></div><div class="subtitle">MIDNIGHT COMPANY</div></div></div>

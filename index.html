@@ -1196,7 +1196,7 @@ function celebrate(winner,signature){
     return sprite;
   });
   const max=mobile?280:440,particles=[];
-  const burstLimit=220,interval=220;
+  const burstLimit=222,interval=220;
   let burst=0,last=0,started=0;
   function addBurst(){
     const x=w*(.12+Math.random()*.76);
@@ -1210,9 +1210,9 @@ function celebrate(winner,signature){
       const angle=Math.PI*2*n/amount+(Math.random()-.5)*.055;
       const speed=(.72+Math.random()*(mobile?1.45:1.9))*sizeClass;
       const life=(39+Math.random()*19)*(sizeClass>1?1.08:1);
-      const dotSize=5.1+Math.random()*2.5;
+      const dotSize=5.6+Math.random()*2.8;
       particles.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
-        life,size:dotSize*sizeClass*1.12,sprite,hue:hues[hueIndex],twinkle:Math.random()});
+        life,size:dotSize*sizeClass*1.2,sprite,hue:hues[hueIndex],twinkle:Math.random()});
     }
     // A small handful of crisp gold pinpoints keeps the bursts sparkling.
     for(let n=0;n<2&&particles.length<max;n++){
@@ -1236,7 +1236,7 @@ function celebrate(winner,signature){
     const elapsed=now-started;last=now;
     ctx.setTransform(scale,0,0,scale,0,0);
     ctx.clearRect(0,0,w,h);
-    while(burst<burstLimit&&elapsed>=Math.floor(burst/2)*interval){addBurst();burst++;}
+    while(burst<burstLimit&&elapsed>=Math.floor(burst/3)*interval){addBurst();burst++;}
     // Additive light blending makes neon colors visibly glow without expensive blur filters.
     ctx.globalCompositeOperation="lighter";
     for(let i=particles.length-1;i>=0;i--){

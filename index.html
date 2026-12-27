@@ -333,9 +333,9 @@ linear-gradient(90deg,#120f0e88,#ffffff05 18%,transparent 80%,#0008)!important;o
 .heart-launch svg{width:24px;height:24px;fill:#ff31551a;stroke:#ff647b;filter:drop-shadow(0 0 5px #ff234d)}
 .header-nav .radio-launch{justify-self:center;width:100%;max-width:210px;min-width:0!important;margin:0!important;justify-content:center;flex-wrap:wrap;gap:4px 9px;padding:7px 10px!important;min-height:53px!important}
 .header-nav .radio-launch small{width:100%;text-align:center}
-.heart-modal{display:none;position:fixed;inset:0;z-index:1000;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#020304df;backdrop-filter:blur(8px)}
+.heart-modal{display:none;position:fixed;inset:0;z-index:1000;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:max(30px,calc(env(safe-area-inset-top) + 22px)) 12px max(18px,env(safe-area-inset-bottom));background:#020304df;backdrop-filter:blur(9px)}
 .heart-modal.open{display:flex}
-.heart-card{position:relative;width:min(560px,100%);max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));margin:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:48px 34px 42px;text-align:center;border:1px solid #ff3e62;border-radius:13px;background:linear-gradient(145deg,#171819,#08090a 55%,#111213);box-shadow:0 0 8px #ff234a,0 0 24px #ff174d88,0 0 65px #ff174d33,inset 0 0 28px #ff174d12}
+.heart-card{position:relative;width:min(560px,100%);max-height:calc(100dvh - max(48px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 42px));margin:0 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:62px 34px 42px;text-align:center;border:1px solid #713344;border-radius:13px;background:linear-gradient(145deg,#191416,#09090b 55%,#141014);box-shadow:0 0 12px #641d36aa,0 0 30px #57172f88,0 0 66px #3d102966, inset 0 0 30px #7c29401c, inset 0 0 5px #f4a1b018}
 .heart-card:before{content:"";position:absolute;inset:7px;border:1px solid #ff526d66;border-radius:8px;pointer-events:none;background:repeating-linear-gradient(135deg,#ffffff06 0 2px,transparent 2px 6px),repeating-linear-gradient(45deg,#0008 0 2px,transparent 2px 6px);opacity:.5}
 .heart-card>*{position:relative}
 .heart-close{position:absolute;right:17px;top:max(22px,env(safe-area-inset-top));width:32px;height:32px;border:1px solid #ff526d77;border-radius:50%;background:#16090d;color:#ff8294;font-size:23px;line-height:1;cursor:pointer}
@@ -2618,7 +2618,8 @@ document.getElementById("appearanceClose")?.addEventListener("click",()=>{docume
 document.getElementById("appearanceModal")?.addEventListener("click",e=>{if(e.target===e.currentTarget){e.currentTarget.classList.remove("open");appearancePreview?.classList.remove("show")}});
 // R работает как push-to-talk: только удержание кнопки, без запуска записи голосового сообщения.
 const heartModal=document.getElementById("heartModal");
-document.getElementById("heartOpen")?.addEventListener("click",()=>heartModal?.classList.add("open"));
+function openHeartMessage(){if(!heartModal)return;heartModal.classList.add("open");heartModal.scrollTop=0;const card=heartModal.querySelector(".heart-card");if(card)card.scrollTop=0;requestAnimationFrame(()=>{heartModal.scrollTop=0;if(card)card.scrollTop=0;});}
+document.getElementById("heartOpen")?.addEventListener("click",openHeartMessage);
 document.getElementById("heartClose")?.addEventListener("click",()=>heartModal?.classList.remove("open"));
 heartModal?.addEventListener("click",e=>{if(e.target===heartModal)heartModal.classList.remove("open")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classList.remove("open");roomModal?.classList.remove("open");rulesModal?.classList.remove("open");document.getElementById("appearanceModal")?.classList.remove("open")}});

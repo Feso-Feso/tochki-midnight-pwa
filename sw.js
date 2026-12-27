@@ -1,4 +1,4 @@
-const CACHE = 'tochki-midnight-shell-v59';
+const CACHE = 'tochki-midnight-shell-v60';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-bright.svg', './icon-192.png', './icon-512.png', './Victory.mp3', './Defeat.mp3'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

@@ -569,6 +569,52 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(max-width:600px){#motivationOverlay{padding:14px}#motivationOverlay .motivation-letter{padding:22px 17px 18px}#motivationOverlay .motivation-stage{min-height:230px}}
 @media(prefers-reduced-motion:reduce){#motivationOverlay .motivation-envelope,#motivationOverlay .motivation-hint,#motivationOverlay .motivation-letter,#motivationOverlay .motivation-letter p{animation:none!important}}
 
+
+/* Letter reveal: one luminous point grows continuously into a clean envelope. */
+#motivationOverlay .motivation-arrival{
+  animation:motivationPointBloom 6.3s cubic-bezier(.16,.72,.18,1) both;
+  transform-origin:50% 50%;
+  will-change:transform,opacity;
+  filter:none;
+}
+#motivationOverlay .motivation-envelope{
+  border:1px solid #e6c58e;
+  background:linear-gradient(145deg,#8a704c 0%,#665137 48%,#382d20 100%);
+  box-shadow:0 0 5px #ffe0a0aa,0 0 16px #f0c77a88,0 0 34px #e4ad5966,inset 0 1px 9px #fff0c966;
+  animation:motivationHeartbeat 2.2s ease-in-out infinite;
+}
+#motivationOverlay .motivation-envelope:before{
+  background:linear-gradient(135deg,transparent 49.4%,#f4d8a6aa 50%,transparent 50.7%);
+  border-radius:7px;
+}
+#motivationOverlay .motivation-envelope:after{
+  background:linear-gradient(145deg,#b99a6b,#806342 72%,#5a432b);
+  filter:none;
+}
+#motivationOverlay .motivation-seal{
+  width:12px;height:12px;
+  border:1px solid #fff0c9;
+  background:#ffe3a3;
+  box-shadow:0 0 7px #fff0bd,0 0 17px #ffd27b,0 0 30px #ffc45eaa;
+  font-size:0;
+}
+@keyframes motivationPointBloom{
+  0%{opacity:.55;transform:scale(.012)}
+  12%{opacity:.72;transform:scale(.035)}
+  30%{opacity:.88;transform:scale(.22)}
+  58%{opacity:1;transform:scale(.58)}
+  82%{opacity:1;transform:scale(.91)}
+  94%{opacity:1;transform:scale(1.025)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes motivationHeartbeat{
+  0%,100%{box-shadow:0 0 5px #ffe0a077,0 0 16px #f0c77a66,0 0 34px #e4ad5944,inset 0 1px 9px #fff0c955}
+  50%{box-shadow:0 0 9px #fff0bdcc,0 0 25px #f6d18faa,0 0 48px #eab75b88,inset 0 1px 12px #fff5d988}
+}
+@media(prefers-reduced-motion:reduce){
+  #motivationOverlay .motivation-arrival{animation:none!important;transform:none!important}
+}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#101113">
@@ -1090,7 +1136,7 @@ function showMotivationLetter(role,signature){
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-label",role==="winner"?"Письмо победителю":"Письмо после игры");
-  overlay.innerHTML='<div class="motivation-stage"><div class="motivation-arrival"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal">♡</span></button></div><div class="motivation-hint">Несколько слов</div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
+  overlay.innerHTML='<div class="motivation-stage"><div class="motivation-arrival"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal" aria-hidden="true"></span></button></div><div class="motivation-hint">Несколько слов</div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
   document.body.append(overlay);
   const letterText=overlay.querySelector(".motivation-letter p");
   try{letterText.textContent=nextMotivationLetter(role,signature)}catch{letterText.textContent="Каждая игра — новый опыт. Сохраняй свой свет и смело двигайся дальше."}

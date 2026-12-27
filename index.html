@@ -2964,6 +2964,8 @@ function unlockRadio(event){
 }
 function toggleRadioPlayback(){
   if(terminalSoundActive){finalRadioResumeBlocked=true;finalRadioWasPlaying=false;radioStatus.textContent="Финальная мелодия ещё играет";return}
+  // If autoplay started silently, the radio button must unlock sound, not pause the silent stream.
+  if(radio.dataset.autoStarted==="muted"&&!radio.paused){radio.muted=false;radio.dataset.autoStarted="playing";fadeRadioIn();disarmRadioUnlock();radioStatus.textContent="♫ Радио играет";syncRadioButtons();return}
   if(!radioReady){radioStatus.textContent="Список не готов: "+(radioError||"подождите");return}
   if(!radio.src)setRadioTrack();
   disarmRadioUnlock();

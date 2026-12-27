@@ -1075,9 +1075,10 @@ function nextMotivationLetter(role,signature){
     state.next=(index+1)%motivationLetters[role].length;
     const keys=Object.keys(state.seen);
     if(keys.length>100)for(const old of keys.slice(0,keys.length-100))delete state.seen[old];
-    gameStore.setItem(key,JSON.stringify(state));
+    try{gameStore.setItem(key,JSON.stringify(state))}catch{}
   }
-  return motivationLetters[role][index%motivationLetters[role].length];
+  const letters=motivationLetters[role]||motivationLetters.loser;
+  return letters[index%letters.length];
 }
 function showMotivationLetter(role,signature){
   const old=document.getElementById("motivationOverlay");
@@ -1088,14 +1089,15 @@ function showMotivationLetter(role,signature){
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-label",role==="winner"?"Письмо победителю":"Письмо после игры");
-  overlay.innerHTML='<div class="motivation-stage"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal">♡</span></button><div class="motivation-hint">Для тебя есть несколько слов</div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ ТЕБЕ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
-  overlay.querySelector(".motivation-letter p").textContent=nextMotivationLetter(role,signature);
+  overlay.innerHTML='<div class="motivation-stage"><button class="motivation-envelope" type="button" aria-label="Открыть письмо"><span class="motivation-seal">♡</span></button><div class="motivation-hint">Для тебя есть несколько слов</div><article class="motivation-letter"><h2>НЕСКОЛЬКО СЛОВ</h2><p></p><button class="motivation-close" type="button">Вернуться к игре</button></article></div>';
+  document.body.append(overlay);
+  const letterText=overlay.querySelector(".motivation-letter p");
+  try{letterText.textContent=nextMotivationLetter(role,signature)}catch{letterText.textContent="Каждая игра — новый опыт. Сохраняй свой свет и смело двигайся дальше."}
   overlay.querySelector(".motivation-envelope").addEventListener("click",()=>overlay.classList.add("opened"));
   const close=()=>overlay.remove();
   overlay.querySelector(".motivation-close").addEventListener("click",close);
   overlay.addEventListener("click",event=>{if(event.target===overlay)close()});
   document.addEventListener("keydown",function esc(event){if(event.key==="Escape"&&document.getElementById("motivationOverlay")===overlay){close();document.removeEventListener("keydown",esc)}});
-  document.body.append(overlay);
 }
 let fireworksFrame=0;
 function celebrate(winner,signature){
@@ -1113,7 +1115,7 @@ function celebrate(winner,signature){
   const scale=Math.min(1,(devicePixelRatio||1),Math.sqrt(pixelCap/(w*h)));
   canvas.width=Math.max(1,Math.round(w*scale));
   canvas.height=Math.max(1,Math.round(h*scale));
-  canvas.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none;background:transparent;opacity:1;mix-blend-mode:screen;z-index:10030";
+  canvas.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none;background:transparent;opacity:.88;mix-blend-mode:screen;z-index:10010";
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.globalCompositeOperation="source-over";
   canvas.classList.add("active");
@@ -1121,6 +1123,7 @@ function celebrate(winner,signature){
   // Pre-rendered neon sprites: bright cores plus broad colored halos, no per-particle CSS filters.
   const hues=[38,44,50,55,185,198,285,315];
   const sprites=hues.map(hue=>{
+    const sprite=document.createElement("canvas");
     sprite.width=sprite.height=48;
     const g=sprite.getContext("2d");
     const grad=g.createRadialGradient(24,24,0,24,24,23);

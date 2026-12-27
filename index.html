@@ -1014,44 +1014,46 @@ function celebrate(winner){
   ctx.globalCompositeOperation="source-over";
   canvas.classList.add("active");
 
-  const hues=[36,40,44,48,52,185,205,285,320];
+  // Pre-rendered neon sprites: bright cores plus broad colored halos, no per-particle CSS filters.
+  const hues=[38,44,50,55,185,198,285,315];
   const sprites=hues.map(hue=>{
-    const sprite=document.createElement("canvas");sprite.width=sprite.height=36;
+    const sprite=document.createElement("canvas");sprite.width=sprite.height=48;
     const g=sprite.getContext("2d");
-    const grad=g.createRadialGradient(18,18,0,18,18,17);
-    grad.addColorStop(0,"hsla("+hue+",100%,98%,1)");
-    grad.addColorStop(.2,"hsla("+hue+",100%,86%,.9)");
-    grad.addColorStop(.5,"hsla("+hue+",100%,68%,.28)");
-    grad.addColorStop(1,"hsla("+hue+",100%,55%,0)");
-    g.fillStyle=grad;g.fillRect(0,0,36,36);
+    const grad=g.createRadialGradient(24,24,0,24,24,23);
+    grad.addColorStop(0,"hsla("+hue+",100%,100%,1)");
+    grad.addColorStop(.10,"hsla("+hue+",100%,94%,1)");
+    grad.addColorStop(.25,"hsla("+hue+",100%,78%,.98)");
+    grad.addColorStop(.52,"hsla("+hue+",100%,62%,.55)");
+    grad.addColorStop(.78,"hsla("+hue+",100%,55%,.16)");
+    grad.addColorStop(1,"hsla("+hue+",100%,50%,0)");
+    g.fillStyle=grad;g.fillRect(0,0,48,48);
     return sprite;
   });
-  const max=mobile?64:112,particles=[];
-  const burstLimit=23,interval=390;
+  const max=mobile?72:120,particles=[];
+  const burstLimit=53,interval=320;
   let burst=0,last=0,started=0;
   function addBurst(){
-    // Safe margins keep every burst fully inside the visible screen.
-    const x=w*(.18+Math.random()*.64);
-    const y=h*(.17+Math.random()*.62);
-    const sizeClass=[.68,.82,1,1.18][(Math.random()*4)|0];
-    const warm=Math.random()<.78;
-    const hueIndex=warm?((Math.random()*5)|0):5+((Math.random()*4)|0);
-    const amount=mobile?13+((Math.random()*5)|0):22+((Math.random()*8)|0);
+    const x=w*(.12+Math.random()*.76);
+    const y=h*(.12+Math.random()*.72);
+    const sizeClass=[.72,.88,1.08,1.28][(Math.random()*4)|0];
+    const warm=Math.random()<.72;
+    const hueIndex=warm?((Math.random()*4)|0):4+((Math.random()*4)|0);
+    const amount=mobile?12+((Math.random()*5)|0):20+((Math.random()*9)|0);
     const sprite=sprites[hueIndex];
     for(let n=0;n<amount&&particles.length<max;n++){
-      const angle=Math.PI*2*n/amount+(Math.random()-.5)*.045;
-      const speed=(.68+Math.random()*(mobile?1.35:1.75))*sizeClass;
-      const life=(36+Math.random()*17)*(sizeClass>1?1.08:1);
-      const dotSize=(warm?6:6.5)+Math.random()*(warm?5:6);
+      const angle=Math.PI*2*n/amount+(Math.random()-.5)*.055;
+      const speed=(.72+Math.random()*(mobile?1.45:1.9))*sizeClass;
+      const life=(39+Math.random()*19)*(sizeClass>1?1.08:1);
+      const dotSize=(warm?9:9.5)+Math.random()*(warm?5:6);
       particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
-        life,size:dotSize*sizeClass,sprite});
+        life,size:dotSize*sizeClass,sprite,twinkle:Math.random()});
     }
-    // A few tiny warm-gold embers add richness without increasing the particle budget much.
+    // A small handful of crisp gold pinpoints keeps the bursts sparkling.
     for(let n=0;n<3&&particles.length<max;n++){
-      const angle=Math.random()*Math.PI*2,speed=.18+Math.random()*.55;
-      const life=24+Math.random()*14;
+      const angle=Math.random()*Math.PI*2,speed=.22+Math.random()*.62;
+      const life=26+Math.random()*16;
       particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
-        life,size:3+Math.random()*3,sprite:sprites[(Math.random()*5)|0]});
+        life,size:4+Math.random()*3,sprite:sprites[(Math.random()*4)|0],twinkle:Math.random()});
     }
   }
   function finish(){
@@ -1069,18 +1071,22 @@ function celebrate(winner){
     ctx.setTransform(scale,0,0,scale,0,0);
     ctx.clearRect(0,0,w,h);
     if(burst<burstLimit&&elapsed>=burst*interval){addBurst();burst++}
+    // Additive light blending makes neon colors visibly glow without expensive blur filters.
+    ctx.globalCompositeOperation="lighter";
     for(let i=particles.length-1;i>=0;i--){
       const p=particles[i];
       p.x+=p.vx*dt;p.y+=p.vy*dt;
-      p.vx*=Math.pow(.993,dt);p.vy=p.vy*Math.pow(.993,dt)+.012*dt;
+      p.vx*=Math.pow(.993,dt);p.vy=p.vy*Math.pow(.993,dt)+.009*dt;
       p.life-=dt;
       if(p.life<=0){particles.splice(i,1);continue}
-      const fade=Math.min(1,p.life/12);
-      const size=p.size*(.74+.26*fade);
-      ctx.globalAlpha=fade*.9;
+      const fade=Math.min(1,p.life/10);
+      const pulse=.82+.18*Math.sin((1-p.life/58)*Math.PI*8+p.twinkle*6);
+      const size=p.size*(.78+.22*fade)*pulse;
+      ctx.globalAlpha=fade;
       ctx.drawImage(p.sprite,p.x-size/2,p.y-size/2,size,size);
     }
     ctx.globalAlpha=1;
+    ctx.globalCompositeOperation="source-over";
     if(burst<burstLimit||particles.length)fireworksFrame=requestAnimationFrame(frame);
     else finish();
   }

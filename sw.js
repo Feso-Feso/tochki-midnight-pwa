@@ -1,5 +1,5 @@
 const PREFIX='tochki-midnight-shell-';
-const CACHE=PREFIX+'v90-radio-6215903';
+const CACHE=PREFIX+'v91-radio-update-20261228';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-bright.svg','./icon-192.png','./icon-512.png'];
 const FINALES=['./Victory.mp3','./Defeat.mp3'];
 const localURL=path=>new URL(path,self.registration.scope).href;

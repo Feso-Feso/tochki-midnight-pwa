@@ -2937,6 +2937,7 @@ async function requestRadioPlay(automatic){
   radio.dataset.autoStarted="starting";
   try{
     if(automatic){if(radioFadeInFrame)cancelAnimationFrame(radioFadeInFrame);radio.volume=0}
+    else { radio.muted=false; }
     await radio.play();
     if(id!==radioStartId||radio.paused)return;
     if(automatic)fadeRadioIn();else syncRadioVolume();

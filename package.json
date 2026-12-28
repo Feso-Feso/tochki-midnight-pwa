@@ -4,7 +4,7 @@
   "private": true,
   "description": "Android wrapper build for Tochki PWA",
   "scripts": {
-    "build:web": "mkdir -p www && cp index.html manifest.webmanifest sw.js icon-bright.svg icon-192.png icon-512.png www/",
+    "build:web": "mkdir -p www && cp index.html manifest.webmanifest sw.js icon-bright.svg icon-192.png icon-512.png Victory.mp3 Defeat.mp3 www/",
     "android:sync": "npx cap sync android"
   },
   "dependencies": {

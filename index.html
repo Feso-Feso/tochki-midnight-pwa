@@ -1250,18 +1250,13 @@ ${p}`}var T=class extends Error{constructor({message:t,code:e,cause:r,name:s}){s
 </script>
 <script>
 const welcomeOverlay=document.getElementById("welcomeOverlay");
-let welcomeDismissed=false,welcomeAudioReleased=true,welcomeSequenceTimer=null;
+let welcomeDismissed=false,welcomeSequenceTimer=null;
 function releaseWelcomeSequence(){
  if(welcomeSequenceTimer)return;
  welcomeSequenceTimer=setTimeout(()=>{
-  welcomeAudioReleased=true;
   window.__dotsWelcomeFinished=true;
   document.dispatchEvent(new Event("dots:welcome-finished"));
-  if(typeof startRadioAutomatically==="function"&&radioReady){
-   Promise.resolve(startRadioAutomatically()).then(()=>{
-    if(radio.paused&&radio.src){radio.muted=true;return radio.play().then(()=>{radio.dataset.autoStarted="muted"}).catch(()=>{radio.dataset.autoStarted="blocked"})}
-   }).catch(()=>{});
-  }
+  startRadioAutomatically();
  },2000);
 }
 function dismissWelcome(){if(welcomeDismissed)return;welcomeDismissed=true;welcomeOverlay?.classList.add("hide");clearTimeout(welcomeTimer);setTimeout(releaseWelcomeSequence,1150)}
@@ -1461,7 +1456,7 @@ async function conditionalWrite(target,base,next){
   return data?.[0]?.state||null;
 }
 async function refreshRoom(session=roomSession){
-  if(!roomCode||session!==roomSession)return;
+  if(!roomCode||session!==roomSession||soloModeEnabled)return;
   try{
     const row=await readRoom(roomCode);
     if(session!==roomSession)return;
@@ -1538,8 +1533,8 @@ function playFinalTrackSequence(src,duration,count=1){
   playNext();
 }
 function playFinalTrack(src,duration){playFinalTrackSequence(src,duration,1)}
-function playFanfare(){playFinalTrack("/Victory.mp3",32000)}
-function playLoserTone(){playFinalTrack("/Defeat.mp3",22000)}
+function playFanfare(){playFinalTrack("./Victory.mp3",32000)}
+function playLoserTone(){playFinalTrack("./Defeat.mp3",22000)}
 document.addEventListener("pointerdown",()=>{const c=audioCtx();if(c&&c.state==="suspended")c.resume().catch(()=>{})},{capture:true});document.addEventListener("keydown",()=>{const c=audioCtx();if(c&&c.state==="suspended")c.resume().catch(()=>{})},{capture:true});
 function playBell(){const c=audioCtx();if(!c)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.48);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5)}
 const motivationLetters={
@@ -1867,6 +1862,7 @@ function acceptState(incoming,initial=false){
   roomState=incoming;
   seat=who(incoming);
   if(newRound){
+    if(terminalSoundActive)finishFinalSound();
     lastCelebration="";
     clearTimeout(showPlayerIntro.timer);
     document.getElementById("playerIntro").classList.remove("show");
@@ -1992,7 +1988,7 @@ async function newGame(){
       Object.assign(s,next);
       return true;
     },"Не удалось начать новую партию. Поле сохранено.");
-    if(ok)say("Новая партия. Оба игрока должны нажать «Готов».");
+    if(ok)say(soloModeEnabled?"Одиночная игра · ваш ход":"Новая партия. Оба игрока должны нажать «Готов».");
   }finally{resetPending=false}
 }
 document.getElementById("reset").onclick=newGame;
@@ -2514,7 +2510,13 @@ async function joinRoom(target,creating,valid){
   throw new Error("join");
 }
 function leaveLocal(){
-  if(typeof soloModeEnabled!=="undefined")soloModeEnabled=false;
+  if(terminalSoundActive)finishFinalSound();
+  if(soloModeEnabled){
+    clearTimeout(soloAiTimer);soloAiPending=false;soloModeEnabled=false;
+    document.getElementById("chatPanel").hidden=false;
+    document.getElementById("copyBoard").hidden=false;
+    soloStartButton.hidden=false;soloExitButton.hidden=true;
+  }
   roomSession++;
   if(channel){
     rtcClose();
@@ -2543,7 +2545,7 @@ async function connect(codeIn,creating=false,searchId=null){
   connectBusy=true;roomField.readOnly=true;
   say(creating?"Создаём комнату…":"Подключение…");
   try{
-    if(target===roomCode&&!creating&&connected){
+    if(!soloModeEnabled&&target===roomCode&&!creating&&connected){
       await refreshRoom();
       say("Вы уже в этой комнате");
       return true;
@@ -2884,113 +2886,183 @@ function startSearching(){
   say("Подготовка к поиску соперника…");beginPresenceSearch();
 }
 findMatchBtn?.addEventListener("click",startSearching);
-let musicFiles=[],musicIndex=0,radioReady=false,radioError="",shuffleOn=true,shuffleQueue=[],shuffleHistory=[];const radio=typeof Audio==="function"?new Audio():document.createElement("audio");radio.loop=false;radio.preload="none";radio.volume=0;let radioBaseVolume=0.55,radioDucked=false,terminalSoundActive=false,finalSoundDuckTimer=null,radioVolumeFade=null,radioFadeInFrame=null;function fadeRadioIn(){if(radioFadeInFrame)cancelAnimationFrame(radioFadeInFrame);const start=performance.now(),duration=7200;radio.volume=0;const tick=now=>{const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3),target=radioBaseVolume*(terminalSoundActive?.10:radioDucked?.4:1);radio.volume=Math.max(0,Math.min(1,target*ease));if(t<1)radioFadeInFrame=requestAnimationFrame(tick);else radioFadeInFrame=null};radioFadeInFrame=requestAnimationFrame(tick)}function syncRadioVolume(){const target=radioBaseVolume*(terminalSoundActive?.10:radioDucked?.4:1);if(radioVolumeFade)cancelAnimationFrame(radioVolumeFade);const from=radio.volume,start=performance.now(),duration=terminalSoundActive?260:850;const tick=now=>{const t=Math.min(1,(now-start)/duration),ease=t*t*(3-2*t);radio.volume=Math.max(0,Math.min(1,from+(target-from)*ease));if(t<1)radioVolumeFade=requestAnimationFrame(tick);else radioVolumeFade=null};radioVolumeFade=requestAnimationFrame(tick)}function setRadioDucked(active){radioDucked=!!active;syncRadioVolume()}let finalRadioWasPlaying=false,finalRadioResumeBlocked=false;
+let musicFiles=[],musicIndex=0,radioReady=false,shuffleOn=true,shuffleQueue=[],shuffleHistory=[];
+const radio=typeof Audio==="function"?new Audio():document.createElement("audio");
+radio.loop=false;
+radio.preload="none";
+radio.crossOrigin="anonymous";
+let radioBaseVolume=0.55,radioDucked=false,radioFadeFrame=null;
+let terminalSoundActive=false,finalSoundDuckTimer=null,finalRadioWasPlaying=false;
+let radioStartId=0,failedTracks=0;
+const radioPlayButtons=[document.getElementById("radioPlay"),document.getElementById("radioHeaderPlay")];
+const radioStatus=document.createElement("p");
+radioStatus.className="small";radioStatus.id="radioStatus";
+radioStatus.textContent="Радио: получаем список файлов…";
+document.getElementById("radioStatusSlot").append(radioStatus);
+
+function targetRadioVolume(){return radioBaseVolume*(radioDucked ? .4 : 1)}
+function cancelRadioFade(){
+  if(radioFadeFrame!==null)cancelAnimationFrame(radioFadeFrame);
+  radioFadeFrame=null;
+}
+function syncRadioVolume(duration=850){
+  cancelRadioFade();
+  const target=targetRadioVolume(),from=radio.volume,start=performance.now();
+  if(!duration||radio.paused||from===target){radio.volume=target;return}
+  const tick=now=>{
+    const t=Math.max(0,Math.min(1,(now-start)/duration));
+    const ease=duration>850?1-Math.pow(1-t,3):t*t*(3-2*t);
+    radio.volume=Math.max(0,Math.min(1,from+(target-from)*ease));
+    radioFadeFrame=t<1?requestAnimationFrame(tick):null;
+  };
+  radioFadeFrame=requestAnimationFrame(tick);
+}
+function setRadioDucked(active){
+  if(radioDucked===!!active)return;
+  radioDucked=!!active;syncRadioVolume();
+}
 function stopRadioForFinalSound(duration){
   clearTimeout(finalSoundDuckTimer);
+  if(!terminalSoundActive)finalRadioWasPlaying=!radio.paused&&!radio.ended&&!radio.error;
   terminalSoundActive=true;
-  finalRadioWasPlaying=!radio.paused&&!radio.ended&&!radio.error;
-  finalRadioResumeBlocked=false;
   if(finalRadioWasPlaying){
-    radioStartId++;
-    if(radioFadeInFrame)cancelAnimationFrame(radioFadeInFrame);
-    if(radioVolumeFade)cancelAnimationFrame(radioVolumeFade);
+    ++radioStartId;cancelRadioFade();
+    radio.dataset.autoStarted="final";
     radio.pause();
     radioStatus.textContent="Радио остановлено на время финальной мелодии";
     syncRadioButtons();
   }
-  clearTimeout(finalSoundDuckTimer);
-  finalSoundDuckTimer=setTimeout(finishFinalSound, duration);
+  finalSoundDuckTimer=setTimeout(finishFinalSound,duration);
 }
 function finishFinalSound(){
   clearTimeout(finalSoundDuckTimer);
+  if(!terminalSoundActive)return;
+  if(finalAudio){finalAudio.pause();finalAudio=null}
   terminalSoundActive=false;
-  const shouldResume=finalRadioWasPlaying&&!finalRadioResumeBlocked;
+  const resume=finalRadioWasPlaying;
   finalRadioWasPlaying=false;
-  syncRadioVolume();
-  if(shouldResume){
-    requestRadioPlay(true).then(()=>{if(!radio.paused)fadeRadioIn()}).catch(()=>{});
-  }
+  if(resume)requestRadioPlay(true);
 }
-function duckRadioForFinalSound(duration){stopRadioForFinalSound(duration)}const radioStatus=document.createElement("p");radioStatus.className="small";radioStatus.id="radioStatus";radioStatus.textContent="Радио: получаем список файлов…";document.getElementById("radioStatusSlot").append(radioStatus);
-async function loadRadioList(){musicFiles=["506.mp3","A Lonely Echo.mp3","After .mp3","Celestial Echoes fastttt.mp3","Cosmic Shadows.mp3","Cry of a Lone Child into the Void.mp3","dead star.mp3","Dead.mp3","deep house 1.mp3","deep house 3.mp3","Desert Odyssey bgm1.mp3","Echoes in the Abyss.mp3","Echoes in the Mist.mp3","Echoes of Eternity SUPER WOWWWW.mp3","Echoes of the Earth.mp3","Echoes of the nowhere 2 .mp3","Eclipse .mp3","foft) (1).mp3","Green planet bgm1.mp3","how to looking the soul.mp3","Human Skin bgm2.mp3","Inside1.mp3","Kliman.mp3","Lonely Town Melody.mp3","nobody .mp3","nobody here .mp3","nowhere .mp3","Stellar Drift bgm1.mp3","sunshine oculus  (1).mp3","The Void Beckons bgm1.mp3","thoughts about time .mp3","To the live  (1).mp3","Uaeia.mp3","Void's Embrace bgm1.mp3","Whisper of the Wind.mp3","Whispers of the Void.mp3"];radioReady=true;radioError="";musicIndex=1+Math.floor(Math.random()*Math.max(1,musicFiles.length-1));setRadioTrack();refillShuffle();const shuffleBtn=document.getElementById("radioShuffle");shuffleBtn?.classList.add("active");shuffleBtn?.setAttribute("aria-pressed","true");radioStatus.textContent="Перемешивание включено · "+musicFiles.length+" треков";if(welcomeAudioReleased&&["pending","blocked"].includes(radio.dataset.autoStarted))setTimeout(async()=>{await startRadioAutomatically();if(radio.paused&&radio.src){radio.muted=true;try{await radio.play();radio.dataset.autoStarted="muted"}catch{radio.dataset.autoStarted="blocked"}}},0);}
-function setRadioTrack(){if(!radioReady||!musicFiles.length)return;radio.src=SUPABASE_URL+"/storage/v1/object/public/game-music/"+encodeURIComponent(musicFiles[musicIndex]);radio.load();radioStatus.textContent="♫ "+(musicIndex+1)+"/"+musicFiles.length+" · "+musicFiles[musicIndex]}
-radio.onended=()=>{if(!radioReady||!musicFiles.length)return;changeTrack(1,true)};
-radio.onerror=()=>{syncRadioButtons();radioStatus.textContent="Не загрузился "+(musicFiles[musicIndex]||"трек")+" (media error "+(radio.error?.code||"?")+")";console.error("Audio media error",radio.error,radio.src)};
-const radioPlayButtons=[document.getElementById("radioPlay"),document.getElementById("radioHeaderPlay")];
-let radioStartId=0;
+function loadRadioList(){
+  musicFiles=["506.mp3","A Lonely Echo.mp3","After .mp3","Celestial Echoes fastttt.mp3","Cosmic Shadows.mp3","Cry of a Lone Child into the Void.mp3","dead star.mp3","Dead.mp3","deep house 1.mp3","deep house 3.mp3","Desert Odyssey bgm1.mp3","Echoes in the Abyss.mp3","Echoes in the Mist.mp3","Echoes of Eternity SUPER WOWWWW.mp3","Echoes of the Earth.mp3","Echoes of the nowhere 2 .mp3","Eclipse .mp3","foft) (1).mp3","Green planet bgm1.mp3","how to looking the soul.mp3","Human Skin bgm2.mp3","Inside1.mp3","Kliman.mp3","Lonely Town Melody.mp3","nobody .mp3","nobody here .mp3","nowhere .mp3","Stellar Drift bgm1.mp3","sunshine oculus  (1).mp3","The Void Beckons bgm1.mp3","thoughts about time .mp3","To the live  (1).mp3","Uaeia.mp3","Void's Embrace bgm1.mp3","Whisper of the Wind.mp3","Whispers of the Void.mp3"];
+  radioReady=true;
+  musicIndex=1+Math.floor(Math.random()*Math.max(1,musicFiles.length-1));
+  setRadioTrack();refillShuffle();
+  const shuffleBtn=document.getElementById("radioShuffle");
+  shuffleBtn?.classList.add("active");shuffleBtn?.setAttribute("aria-pressed","true");
+  radioStatus.textContent="Перемешивание включено · "+musicFiles.length+" треков";
+  setTimeout(startRadioAutomatically,0);
+}
+function setRadioTrack(){
+  if(!radioReady||!musicFiles.length)return;
+  ++radioStartId;
+  // Both the public bucket and its subfolder are literally named "game-music.".
+  const path=["game-music.","game-music.",musicFiles[musicIndex]].map(encodeURIComponent).join("/");
+  radio.src=SUPABASE_URL+"/storage/v1/object/public/"+path;
+  radio.load();
+  radioStatus.textContent="♫ "+(musicIndex+1)+"/"+musicFiles.length+" · "+musicFiles[musicIndex];
+}
 function syncRadioButtons(){
-  const playing=!radio.paused&&!radio.ended&&!radio.error;
+  const playing=!radio.paused&&!radio.ended&&!radio.error&&!radio.muted&&radio.dataset.autoStarted==="playing";
   const label=playing?"Поставить музыку на паузу":"Воспроизвести музыку";
-  radioPlayButtons[0].textContent=playing?"Ⅱ":"▶";
+  const glyph=playing?"Ⅱ":"▶";
+  if(radioPlayButtons[0].textContent!==glyph)radioPlayButtons[0].textContent=glyph;
   for(const button of radioPlayButtons){
     button.setAttribute("aria-pressed",String(playing));
     button.setAttribute("aria-label",label);button.title=label;
   }
 }
-function disarmRadioUnlock(){
-  document.removeEventListener("pointerdown",unlockRadio);
-  document.removeEventListener("keydown",unlockRadio);
-  document.removeEventListener("touchstart",unlockRadio);
+function radioLoadFailed(){
+  if(terminalSoundActive||!["starting","playing"].includes(radio.dataset.autoStarted))return;
+  ++radioStartId;cancelRadioFade();
+  radio.dataset.autoStarted="error";
+  syncRadioButtons();
+  // Skip isolated missing tracks, but do not spin through the playlist during an outage.
+  if(navigator.onLine!==false&&++failedTracks<Math.min(3,musicFiles.length)){
+    changeTrack(1,true);
+    return;
+  }
+  radioStatus.textContent="Не удалось загрузить музыку. Проверьте соединение и нажмите ▶.";
 }
-async function requestRadioPlay(automatic){
+async function requestRadioPlay(fadeIn=false){
+  if(terminalSoundActive||!radioReady)return;
   const id=++radioStartId;
   radio.dataset.autoStarted="starting";
+  cancelRadioFade();
   try{
-    if(automatic){if(radioFadeInFrame)cancelAnimationFrame(radioFadeInFrame);radio.volume=0}
-    else { radio.muted=false; }
+    if(radio.error)radio.load();
+    radio.muted=false;
+    // Keep an audible level even while animation frames are suspended in a background tab.
+    radio.volume=fadeIn?Math.min(.035,targetRadioVolume()):targetRadioVolume();
     await radio.play();
-    if(id!==radioStartId||radio.paused)return;
-    if(automatic)fadeRadioIn();else syncRadioVolume();
-    radio.dataset.autoStarted="playing";disarmRadioUnlock();
+    if(id!==radioStartId)return;
+    if(radio.paused){radio.dataset.autoStarted="blocked";return}
+    failedTracks=0;
+    radio.dataset.autoStarted="playing";
+    if(fadeIn)syncRadioVolume(7200);
     document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];
     radioStatus.textContent="♫ Радио играет"+(shuffleOn?" · перемешивание включено":"");
   }catch(e){
     if(id!==radioStartId)return;
-    radio.dataset.autoStarted=automatic?"blocked":"paused";
-    if(e.name!=="AbortError")radioStatus.textContent=automatic?"Радио готово · нажмите в любом месте, чтобы включить звук":"Не удалось запустить: "+e.message;
+    if(e.name==="NotAllowedError"||e.name==="AbortError"){
+      radio.dataset.autoStarted="blocked";
+      radioStatus.textContent="Радио готово · нажмите в любом месте, чтобы включить звук";
+    }else radioLoadFailed();
   }finally{if(id===radioStartId)syncRadioButtons()}
 }
 function startRadioAutomatically(){
-  if(!radioReady||!musicFiles.length||!["pending","blocked"].includes(radio.dataset.autoStarted))return;
-  if(!radio.src)setRadioTrack();
+  if(!radioReady||terminalSoundActive||!["pending","blocked"].includes(radio.dataset.autoStarted))return;
   return requestRadioPlay(true);
 }
 function unlockRadio(event){
-  // Do not let the welcome-screen tap start the soundtrack early.
-  if(!welcomeAudioReleased)return;
-  // Browser autoplay policies may allow a silent start only; enable sound on the first gesture.
-  if(event.target?.closest?.("#radioHeaderPlay,#radioPlay"))return;
-  if(radio.dataset.autoStarted==="muted"&&!radio.paused){radio.muted=false;radio.dataset.autoStarted="playing";fadeRadioIn();disarmRadioUnlock();return}
+  if(!event.isTrusted||event.target?.closest?.("#radioHeaderPlay,#radioPlay"))return;
+  if(event.type==="pointerdown"&&event.pointerType!=="mouse")return;
   startRadioAutomatically();
 }
 function toggleRadioPlayback(){
-  if(terminalSoundActive){finalRadioResumeBlocked=true;finalRadioWasPlaying=false;radioStatus.textContent="Финальная мелодия ещё играет";return}
-  // If autoplay started silently, the radio button must unlock sound, not pause the silent stream.
-  if(radio.dataset.autoStarted==="muted"&&!radio.paused){radio.muted=false;radio.dataset.autoStarted="playing";fadeRadioIn();disarmRadioUnlock();radioStatus.textContent="♫ Радио играет";syncRadioButtons();return}
-  if(!radioReady){radioStatus.textContent="Список не готов: "+(radioError||"подождите");return}
-  if(!radio.src)setRadioTrack();
-  disarmRadioUnlock();
-  if(!radio.paused&&!radio.ended&&!radio.error){
-    radioStartId++;radio.dataset.autoStarted="paused";radio.pause();
+  if(terminalSoundActive){finalRadioWasPlaying=false;radioStatus.textContent="Финальная мелодия ещё играет";return}
+  if(!radioReady)return;
+  if(!radio.paused&&!radio.ended&&!radio.error&&!radio.muted&&radio.dataset.autoStarted==="playing"){
+    ++radioStartId;cancelRadioFade();radio.dataset.autoStarted="paused";radio.pause();
     radioStatus.textContent="Пауза · "+musicFiles[musicIndex];syncRadioButtons();return;
   }
-  if(radio.error)radio.load();
+  failedTracks=0;
   return requestRadioPlay(false);
 }
-for(const button of radioPlayButtons)button.onclick=toggleRadioPlayback;
+function refillShuffle(){
+  shuffleQueue=musicFiles.map((_,i)=>i).filter(i=>i!==musicIndex);
+  for(let i=shuffleQueue.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[shuffleQueue[i],shuffleQueue[j]]=[shuffleQueue[j],shuffleQueue[i]];
+  }
+}
+function changeTrack(delta,automatic=false){
+  if(!radioReady||!musicFiles.length)return;
+  const resume=automatic||!radio.paused||["pending","blocked","error"].includes(radio.dataset.autoStarted);
+  if(!automatic)failedTracks=0;
+  if(!shuffleOn)musicIndex=(musicIndex+delta+musicFiles.length)%musicFiles.length;
+  else if(delta<0&&shuffleHistory.length){
+    shuffleQueue.unshift(musicIndex);musicIndex=shuffleHistory.pop();
+  }else{
+    if(!shuffleQueue.length)refillShuffle();
+    if(radio.dataset.autoStarted!=="error")shuffleHistory.push(musicIndex);
+    if(shuffleHistory.length>musicFiles.length)shuffleHistory.shift();
+    musicIndex=shuffleQueue.shift();
+  }
+  setRadioTrack();
+  document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];
+  if(resume&&!terminalSoundActive)return requestRadioPlay(false);
+  syncRadioButtons();
+}
+radio.onended=()=>{if(!terminalSoundActive&&radio.ended)changeTrack(1,true)};
+radio.onerror=()=>{if(radio.error)radioLoadFailed()};
 radio.onplay=radio.onpause=radio.onplaying=radio.onemptied=syncRadioButtons;
+for(const button of radioPlayButtons)button.onclick=toggleRadioPlayback;
 radio.dataset.autoStarted="pending";
-document.addEventListener("pointerdown",unlockRadio);
-document.addEventListener("keydown",unlockRadio);
-document.addEventListener("touchstart",unlockRadio,{passive:true});
+// The play call must be inside a user activation on touch devices. Never start a muted stream.
+for(const type of ["pointerdown","touchend","click","keydown"])document.addEventListener(type,unlockRadio,{passive:true});
 syncRadioButtons();loadRadioList();
-// Try to begin as soon as the game opens. If audible autoplay is blocked, start muted
-// and enable the soundtrack on the first user gesture (browser security requirement).
-// Autostart is initiated after the playlist has loaded, so the first track is ready.
 document.getElementById("music").onclick=()=>{document.getElementById("radioModal").classList.add("open");document.getElementById("radioTrackLabel").textContent=musicFiles.length?musicFiles[musicIndex]:"MIDNIGHT RADIO · LOADING"};
 document.getElementById("radioClose").onclick=()=>document.getElementById("radioModal").classList.remove("open");
-function refillShuffle(){shuffleQueue=musicFiles.map((_,i)=>i).filter(i=>i!==musicIndex);for(let i=shuffleQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleQueue[i],shuffleQueue[j]]=[shuffleQueue[j],shuffleQueue[i]]}}
-async function changeTrack(delta,automatic=false){if(!radioReady||!musicFiles.length){radioStatus.textContent="Список треков ещё загружается";return}if(!radio.src)setRadioTrack();const playing=!radio.paused;let next;if(shuffleOn){if(delta<0&&shuffleHistory.length){next=shuffleHistory.pop();shuffleQueue.unshift(musicIndex)}else{if(!shuffleQueue.length)refillShuffle();next=shuffleQueue.shift();if(!automatic)shuffleHistory.push(musicIndex)}}else next=(musicIndex+delta+musicFiles.length)%musicFiles.length;musicIndex=next;setRadioTrack();document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];if(playing||automatic){try{await radio.play()}catch(e){radioStatus.textContent="Не удалось переключить трек: "+e.message}}}
 document.getElementById("radioShuffle").onclick=()=>{shuffleOn=!shuffleOn;shuffleHistory=[];if(shuffleOn)refillShuffle();const btn=document.getElementById("radioShuffle");btn.classList.toggle("active",shuffleOn);btn.setAttribute("aria-pressed",String(shuffleOn));radioStatus.textContent=shuffleOn?"Перемешивание включено · без повторов до конца списка":"Обычный порядок воспроизведения"};
 document.getElementById("radioPrev").onclick=()=>changeTrack(-1);document.getElementById("radioNext").onclick=()=>changeTrack(1);document.getElementById("radioHeaderPrev").onclick=()=>changeTrack(-1);document.getElementById("radioHeaderNext").onclick=()=>changeTrack(1);
 document.getElementById("radioModal").addEventListener("click",e=>{if(e.target.id==="radioModal")document.getElementById("radioModal").classList.remove("open")});
@@ -3004,7 +3076,7 @@ document.getElementById("chatJump")?.addEventListener("click",()=>{document.getE
 const volControl=document.getElementById("radioVolume"),tuneControl=document.getElementById("radioTuning"),balControl=document.getElementById("radioBalance");
 
 if(volControl)volControl.addEventListener("input",()=>{radioBaseVolume=Number(volControl.value)/100;syncRadioVolume();radioStatus.textContent="Громкость · "+volControl.value+"%"});
-if(tuneControl)tuneControl.addEventListener("change",async()=>{if(!musicFiles.length)return;const next=Math.min(musicFiles.length-1,Math.round(Number(tuneControl.value)/100*(musicFiles.length-1)));if(next===musicIndex)return;const wasPlaying=!radio.paused;musicIndex=next;setRadioTrack();document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];if(wasPlaying){try{await radio.play()}catch(e){radioStatus.textContent="Выбрана станция, нажмите ▶ для запуска"}}radioStatus.textContent="Настройка · "+(musicIndex+1)+" / "+musicFiles.length});
+if(tuneControl)tuneControl.addEventListener("change",async()=>{if(!musicFiles.length)return;const next=Math.min(musicFiles.length-1,Math.round(Number(tuneControl.value)/100*(musicFiles.length-1)));if(next===musicIndex)return;const wasPlaying=!radio.paused;musicIndex=next;setRadioTrack();document.getElementById("radioTrackLabel").textContent=musicFiles[musicIndex];if(wasPlaying)return requestRadioPlay();radioStatus.textContent="Настройка · "+(musicIndex+1)+" / "+musicFiles.length});
 let stereoContext=null,stereoPanner=null,stereoSource=null;
 if(balControl)balControl.addEventListener("input",()=>{const v=Number(balControl.value)/100;try{if(!stereoContext&&window.AudioContext){stereoContext=new AudioContext();stereoSource=stereoContext.createMediaElementSource(radio);stereoPanner=stereoContext.createStereoPanner();stereoSource.connect(stereoPanner);stereoPanner.connect(stereoContext.destination)}if(stereoContext?.state==="suspended")stereoContext.resume();if(stereoPanner)stereoPanner.pan.value=v;radioStatus.textContent="Баланс · "+(v<0?"лево ":v>0?"право ":"центр ")+Math.abs(Math.round(v*100))+"%"}catch(e){radioStatus.textContent="Баланс недоступен в этом браузере"}});
 const screenThemes={amber:["#241707","#ffcf78","#ffad42"],ice:["#071b2b","#8bdcff","#36aaff"],mint:["#071b13","#9af2c4","#50d99a"],rose:["#250b1c","#ffadd8","#ff5eae"],red:["#260809","#ff9292","#ff303b"],blue:["#07132b","#9bbdff","#347bff"],white:["#202329","#ffffff","#ffffff"],purple:["#190b2b","#d8b2ff","#a64dff"]};
@@ -3235,7 +3307,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){heartModal?.classLi
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:"none"}).catch(() => {});
   });
 }
 </script>
@@ -3306,10 +3378,7 @@ function startSoloGame(){
   say("Одиночная игра · ваш ход");
 }
 function exitSoloGame(){
-  clearTimeout(soloAiTimer);soloAiPending=false;leaveLocal();
-  document.getElementById("chatPanel").hidden=false;
-  document.getElementById("copyBoard").hidden=false;
-  soloStartButton.hidden=false;soloExitButton.hidden=true;
+  leaveLocal();
   roomField.value="";roomLabel.textContent="КОД: —";draw();connection(false,"Одиночный режим завершён");
 }
 soloStartButton?.addEventListener("click",startSoloGame);
@@ -3355,7 +3424,7 @@ function translatePage(){
  }
  document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
   for(const attr of ["placeholder","title","aria-label"]){
-   if(!el.hasAttribute(attr))continue;
+   if(!el.hasAttribute(attr)||radioPlayButtons.includes(el))continue;
    let saved=originalAttributes.get(el);if(!saved){saved={};originalAttributes.set(el,saved)}
    if(!(attr in saved))saved[attr]=el.getAttribute(attr);
    const v=saved[attr];el.setAttribute(attr,dict[v]??(currentLanguage==="en"?phrases[v]:undefined)??v);

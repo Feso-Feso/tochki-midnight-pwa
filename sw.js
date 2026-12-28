@@ -1,5 +1,5 @@
 const PREFIX='tochki-midnight-shell-';
-const CACHE=PREFIX+'v93-match-player-names-20261228';
+const CACHE=PREFIX+'v94-stable-matchmaking-20261229';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-bright.svg','./icon-192.png','./icon-512.png'];
 const FINALES=['./Victory.mp3','./Defeat.mp3'];
 const localURL=path=>new URL(path,self.registration.scope).href;

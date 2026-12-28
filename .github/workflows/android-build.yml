@@ -6,6 +6,8 @@ on:
       - 'index.html'
       - 'manifest.webmanifest'
       - 'sw.js'
+      - 'Victory.mp3'
+      - 'Defeat.mp3'
       - 'icon-*'
       - 'package.json'
       - 'capacitor.config.json'

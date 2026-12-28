@@ -1308,7 +1308,7 @@ function cloneRoom(state){
   return typeof structuredClone==="function"?structuredClone(state):JSON.parse(JSON.stringify(state));
 }
 let localPlayerName=(gameStore.getItem("dots_player_name")||"").trim().slice(0,18);
-const displayName=n=>(roomState?.names?.[n]||((n===seat&&localPlayerName)||("Игрок "+n)));
+const displayName=n=>((n===seat&&localPlayerName)||roomState?.names?.[n]||fallbackName(n));
 const board=document.getElementById("board"),status=document.getElementById("status"),net=document.getElementById("net");
 // Правила общей партии. Счёт, список линий и переход хода меняются вместе.
 const key=(a,b)=>[a,b].sort().join("|");
@@ -1497,6 +1497,10 @@ async function editState(change,onError){
 }
 const nameField=document.getElementById("playerName");
 nameField.value=localPlayerName;
+nameField.addEventListener("input",()=>{
+  localPlayerName=nameField.value.trim().slice(0,18);
+  gameStore.setItem("dots_player_name",localPlayerName);
+});
 nameField.addEventListener("change",async()=>{
   localPlayerName=nameField.value.trim().slice(0,18);
   gameStore.setItem("dots_player_name",localPlayerName);
@@ -2478,6 +2482,9 @@ const roomLabel=document.getElementById("roomCodeLabel");
 const roomPattern=/^[A-Z0-9]{4}$/;
 function savedPlayerLineColor(){try{const saved=JSON.parse(gameStore.getItem("dots_appearance")||"null"),color=saved?.line;return typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)?color:null}catch{return null}}
 async function joinRoom(target,creating,valid){
+  // Read the latest value even if the player taps Create/Join before the field blur event.
+  localPlayerName=(nameField.value||localPlayerName||"").trim().slice(0,18);
+  gameStore.setItem("dots_player_name",localPlayerName);
   if(creating){
     // Создание никогда не должно подключать создателя к занятому коду.
     for(let i=0;i<5&&valid();i++,target=code()){
